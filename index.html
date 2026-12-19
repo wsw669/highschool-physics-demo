@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高一物理网课互动动画：力的合成与分解</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #263349;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --red: #f87171;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: #0b1120;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  .brand span.badge {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: normal;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  nav.tabs button {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); border-color: #475569; }
+  nav.tabs button.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+  }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    min-height: 0;
+  }
+  .stage-wrap {
+    position: relative;
+    background: radial-gradient(circle at center, #162033 0%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .stage-header {
+    padding: 14px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .stage-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e2e8f0;
+  }
+  .stage-tip {
+    font-size: 13px;
+    color: var(--amber);
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .canvas-box {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    padding: 10px 20px 20px;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 12px;
+    background: #0b1222;
+    border: 1px solid var(--border);
+  }
+  aside.controls {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 18px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card h3 {
+    font-size: 14px;
+    color: var(--blue);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ctrl-row {
+    margin-bottom: 12px;
+  }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin-bottom: 5px;
+    color: #e2e8f0;
+  }
+  .ctrl-val {
+    font-weight: bold;
+    color: var(--amber);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .btn-pill {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-pill:hover { background: #334155; color: #fff; }
+  .btn-pill.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #fff;
+    font-weight: bold;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .metric .m-label { font-size: 12px; color: var(--muted); }
+  .metric .m-val {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .formula-box {
+    background: #0f172a;
+    border-left: 3px solid var(--green);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #e2e8f0;
+  }
+  .warn-box {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .bar-row {
+    margin-top: 8px;
+  }
+  .bar-track {
+    height: 10px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.08s; }
+  .hidden { display: none !important; }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 55vh 1fr; }
+    aside.controls { border-left: none; border-top: 1px solid var(--border); }
+  }
+  input[type="range"] { height: 28px; touch-action: pan-x; }
+  input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .ex-link { background: #059669; color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+  .ex-link:hover { background: #10b981; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    ⚡ 高一物理网课互动演示台
+    <span class="badge">必修一 3.4 · 力的合成与分解</span>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button class="active" data-mod="0">① 夹角与合力</button>
+    <button data-mod="1">② 破冰：拉绳悬灯</button>
+    <button data-mod="2">③ 拆力口诀仪</button>
+    <button data-mod="3">④ 斜面重力分解</button>
+    <button data-mod="4">⑤ 正交分解：斜拉vs斜推</button>
+  <a class="ex-link" href="./exercises.html" target="_blank">📄 配套习题</a></nav>
+</header>
+
+<main>
+  <section class="stage-wrap">
+    <div class="stage-header">
+      <div class="stage-title" id="stageTitle">① 力的合成：夹角越大，内耗越严重，合力越小</div>
+      <div class="stage-tip" id="stageTip">试着拖动右侧“两力夹角”滑块，观察红色合力箭头变化！</div>
+    </div>
+    <div class="canvas-box">
+      <canvas id="simCanvas"></canvas>
+    </div>
+  </section>
+
+  <aside class="controls" id="controlPanel"></aside>
+</main>
+
+<script>
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+const panel = document.getElementById('controlPanel');
+const stageTitle = document.getElementById('stageTitle');
+const stageTip = document.getElementById('stageTip');
+
+let activeMod = 0;
+
+// Shared state for all 5 modules
+const state = {
+  // Mod 0: Composition
+  m0: { f1: 8, f2: 6, angle: 90 },
+  // Mod 1: Rope hang
+  m1: { G: 20, angle: 120 },
+  // Mod 2: Decompose sin/cos
+  m2: { F: 50, angle: 37, refAxis: 'horizontal' }, // 'horizontal' or 'vertical'
+  // Mod 3: Incline gravity
+  m3: { G: 100, angle: 30 },
+  // Mod 4: Ortho pull vs push
+  m4: { mode: 'pull', m: 10, F: 50, angle: 37, step: 3 } // step: 1=orig, 2=split, 3=answer
+};
+
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = (rect.width - 40) * dpr;
+  canvas.height = (rect.height - 30) * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+window.addEventListener('resize', resize);
+
+// Drawing helpers
+function drawArrow(x1, y1, x2, y2, color, width = 3, dashed = false) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 2) return;
+  const ang = Math.atan2(dy, dx);
+  const head = Math.min(13, len * 0.35);
+
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  if (dashed) ctx.setLineDash([6, 5]);
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - head * 0.7 * Math.cos(ang), y2 - head * 0.7 * Math.sin(ang));
+  ctx.stroke();
+
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+  ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawText(text, x, y, color = '#f8fafc', size = 14, align = 'center', bold = true) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = `${bold ? 'bold ' : ''}${size}px "Microsoft YaHei", sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function drawGrid(w, h) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+  ctx.lineWidth = 1;
+  const step = 32;
+  for (let x = step; x < w; x += step) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = step; y < h; y += step) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ================= MODULE 0: FORCE COMPOSITION =================
+function drawMod0(w, h) {
+  drawGrid(w, h);
+  const { f1, f2, angle } = state.m0;
+  const rad = angle * Math.PI / 180;
+  const scale = Math.min(w, h) / 36;
+  const ox = w * 0.36, oy = h * 0.68;
+
+  const x1 = ox + f1 * scale, y1 = oy;
+  const x2 = ox + f2 * scale * Math.cos(rad), y2 = oy - f2 * scale * Math.sin(rad);
+  const xr = ox + (f1 + f2 * Math.cos(rad)) * scale;
+  const yr = oy - (f2 * Math.sin(rad)) * scale;
+
+  // Parallelogram fill & dashed sides
+  if (angle > 2 && angle < 178) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.09)';
+    ctx.beginPath();
+    ctx.moveTo(ox, oy); ctx.lineTo(x1, y1); ctx.lineTo(xr, yr); ctx.lineTo(x2, y2);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1); ctx.lineTo(xr, yr);
+    ctx.moveTo(x2, y2); ctx.lineTo(xr, yr);
+    ctx.stroke();
+    ctx.restore();
+
+    // Angle arc
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(ox, oy, 38, -rad, 0);
+    ctx.stroke();
+    const mid = -rad / 2;
+    drawText(`${angle}°`, ox + 56 * Math.cos(mid), oy + 56 * Math.sin(mid), '#fbbf24', 14);
+    ctx.restore();
+  }
+
+  // Vectors
+  drawArrow(ox, oy, x1, y1, '#38bdf8', 3.5);
+  drawArrow(ox, oy, x2, y2, '#34d399', 3.5);
+  const F = Math.sqrt(f1 * f1 + f2 * f2 + 2 * f1 * f2 * Math.cos(rad));
+  if (F > 0.05) {
+    drawArrow(ox, oy, xr, yr, '#f87171', 4.5);
+    drawText(`合力 F = ${F.toFixed(1)} N`, (ox + xr) / 2 + 12, (oy + yr) / 2 - 18, '#f87171', 15);
+  } else {
+    drawText('完全抵消！合力 F = 0 N', ox, oy - 36, '#f87171', 16);
+  }
+
+  // Origin dot & labels
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.fill();
+  drawText(`F₁ = ${f1} N`, (ox + x1) / 2, oy + 24, '#38bdf8', 14);
+  drawText(`F₂ = ${f2} N`, x2 - 14, y2 - 16, '#34d399', 14);
+}
+
+// ================= MODULE 1: ROPE HANGING LAMP =================
+function drawMod1(w, h) {
+  drawGrid(w, h);
+  const { G, angle } = state.m1;
+  const halfRad = (angle / 2) * Math.PI / 180;
+  const T = G / (2 * Math.cos(halfRad));
+  const danger = angle >= 150;
+
+  const ceilY = h * 0.16;
+  const ox = w * 0.5;
+  const ropeLen = Math.min(w * 0.38, h * 0.42);
+  const dx = ropeLen * Math.sin(halfRad);
+  const dy = ropeLen * Math.cos(halfRad);
+  const oy = ceilY + dy;
+
+  // Ceiling
+  ctx.save();
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(w * 0.08, ceilY); ctx.lineTo(w * 0.92, ceilY); ctx.stroke();
+  for (let x = w * 0.1; x < w * 0.92; x += 16) {
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x, ceilY); ctx.lineTo(x + 8, ceilY - 10); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Ropes
+  const ropeColor = danger ? '#ef4444' : '#38bdf8';
+  ctx.save();
+  ctx.strokeStyle = ropeColor;
+  ctx.lineWidth = danger ? 4.5 : 3;
+  ctx.beginPath();
+  ctx.moveTo(ox - dx, ceilY); ctx.lineTo(ox, oy); ctx.lineTo(ox + dx, ceilY);
+  ctx.stroke();
+  ctx.restore();
+
+  // Tension arrows along ropes
+  const tVis = Math.min(125, Math.max(45, T * 2.2));
+  drawArrow(ox, oy, ox - tVis * Math.sin(halfRad), oy - tVis * Math.cos(halfRad), ropeColor, 3.5);
+  drawArrow(ox, oy, ox + tVis * Math.sin(halfRad), oy - tVis * Math.cos(halfRad), ropeColor, 3.5);
+
+  // Dashed upward resultant = G
+  drawArrow(ox, oy, ox, oy - 75, '#34d399', 2.6, true);
+  drawText(`两绳合力 = ${G} N（不变）`, ox, oy - 92, '#34d399', 13);
+
+  // Angle arc
+  ctx.save();
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(ox, oy, 34, -Math.PI / 2 - halfRad, -Math.PI / 2 + halfRad);
+  ctx.stroke();
+  drawText(`θ = ${angle}°`, ox, oy - 48, '#fbbf24', 14);
+  ctx.restore();
+
+  // Hanging weight
+  ctx.save();
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy + 52); ctx.stroke();
+  ctx.fillStyle = '#fef08a';
+  ctx.strokeStyle = '#eab308';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(ox, oy + 76, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  drawText(`${G} N`, ox, oy + 76, '#713f12', 14);
+  ctx.restore();
+
+  // Tension labels
+  drawText(`T₁ = ${T.toFixed(1)} N`, ox - dx * 0.55 - 48, ceilY + dy * 0.5, ropeColor, 15);
+  drawText(`T₂ = ${T.toFixed(1)} N`, ox + dx * 0.55 + 48, ceilY + dy * 0.5, ropeColor, 15);
+
+  if (danger) {
+    drawText('⚠️ 夹角逼近 180°，绳子拉力暴涨！这就是为什么永远拉不平！', ox, h - 32, '#f87171', 15);
+  }
+}
+
+// ================= MODULE 2: SIN / COS DECOMPOSER =================
+function drawMod2(w, h) {
+  drawGrid(w, h);
+  const { F, angle, refAxis } = state.m2;
+  const rad = angle * Math.PI / 180;
+  const ox = w * 0.28, oy = h * 0.72;
+  const maxLen = Math.min(w * 0.52, h * 0.55);
+  const len = (F / 100) * maxLen * 0.75 + maxLen * 0.25;
+
+  let fx, fy, px, py;
+  if (refAxis === 'horizontal') {
+    fx = F * Math.cos(rad);
+    fy = F * Math.sin(rad);
+    px = ox + len * Math.cos(rad);
+    py = oy - len * Math.sin(rad);
+  } else {
+    fy = F * Math.cos(rad);
+    fx = F * Math.sin(rad);
+    px = ox + len * Math.sin(rad);
+    py = oy - len * Math.cos(rad);
+  }
+
+  // Coordinate axes
+  drawArrow(ox - 40, oy, ox + maxLen + 55, oy, '#475569', 1.8);
+  drawArrow(ox, oy + 40, ox, oy - maxLen - 45, '#475569', 1.8);
+  drawText('水平 x', ox + maxLen + 45, oy + 22, '#94a3b8', 13);
+  drawText('竖直 y', ox - 32, oy - maxLen - 32, '#94a3b8', 13);
+
+  // Rectangle box
+  ctx.save();
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+  ctx.fillRect(ox, py, px - ox, oy - py);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([6, 5]);
+  ctx.beginPath();
+  ctx.moveTo(px, py); ctx.lineTo(px, oy);
+  ctx.moveTo(px, py); ctx.lineTo(ox, py);
+  ctx.stroke();
+  ctx.restore();
+
+  // Angle arc
+  ctx.save();
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  if (refAxis === 'horizontal') {
+    ctx.arc(ox, oy, 46, -rad, 0);
+    ctx.stroke();
+    drawText(`${angle}°`, ox + 66 * Math.cos(-rad / 2), oy + 66 * Math.sin(-rad / 2), '#fbbf24', 15);
+  } else {
+    ctx.arc(ox, oy, 46, -Math.PI / 2, -Math.PI / 2 + rad);
+    ctx.stroke();
+    const mid = -Math.PI / 2 + rad / 2;
+    drawText(`${angle}°`, ox + 66 * Math.cos(mid), oy + 66 * Math.sin(mid), '#fbbf24', 15);
+  }
+  ctx.restore();
+
+  // Component vectors
+  const xColor = refAxis === 'horizontal' ? '#38bdf8' : '#34d399';
+  const yColor = refAxis === 'vertical' ? '#38bdf8' : '#34d399';
+  drawArrow(ox, oy, px, oy, xColor, 3.8);
+  drawArrow(ox, oy, ox, py, yColor, 3.8);
+  drawArrow(ox, oy, px, py, '#f87171', 4.2);
+
+  // Labels with mnemonic
+  const xTag = refAxis === 'horizontal' ? '挨着角 → cos' : '对着角 → sin';
+  const yTag = refAxis === 'vertical' ? '挨着角 → cos' : '对着角 → sin';
+  drawText(`Fₓ = ${fx.toFixed(1)} N（${xTag}）`, (ox + px) / 2, oy + 26, xColor, 14);
+  drawText(`Fᵧ = ${fy.toFixed(1)} N`, ox - 14, (oy + py) / 2 - 8, yColor, 14, 'right');
+  drawText(`（${yTag}）`, ox - 14, (oy + py) / 2 + 12, yColor, 12.5, 'right', false);
+  drawText(`原力 F = ${F} N`, px + 14, py - 14, '#f87171', 15, 'left');
+}
+
+// ================= MODULE 3: INCLINE GRAVITY =================
+function drawMod3(w, h) {
+  drawGrid(w, h);
+  const { G, angle } = state.m3;
+  const rad = angle * Math.PI / 180;
+  const g1 = G * Math.sin(rad);
+  const g2 = G * Math.cos(rad);
+
+  const baseLen = Math.min(w * 0.62, 420);
+  const bx = w * 0.18, by = h * 0.80;
+  const tx = bx + baseLen * Math.cos(rad);
+  const ty = by - baseLen * Math.sin(rad);
+
+  // Incline triangle
+  ctx.save();
+  ctx.fillStyle = '#1e293b';
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(bx, by);
+  ctx.lineTo(bx + baseLen, by);
+  ctx.lineTo(tx, ty);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Angle arc at bottom-left
+  if (angle > 3) {
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(bx, by, 44, -rad, 0);
+    ctx.stroke();
+    drawText(`θ = ${angle}°`, bx + 72 * Math.cos(-rad / 2), by + 72 * Math.sin(-rad / 2), '#fbbf24', 14);
+  }
+  ctx.restore();
+
+  // Block on incline
+  const dist = baseLen * 0.56;
+  const cx = bx + dist * Math.cos(rad) - 22 * Math.sin(rad);
+  const cy = by - dist * Math.sin(rad) - 22 * Math.cos(rad);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-rad);
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2.2;
+  ctx.fillRect(-30, -20, 60, 40);
+  ctx.strokeRect(-30, -20, 60, 40);
+  drawText('木块', 0, 0, '#f8fafc', 13);
+  ctx.restore();
+
+  // Vectors from block center
+  const gLen = Math.min(155, 85 + G * 0.35);
+  const gx = cx, gy = cy + gLen;
+  // G1 down along incline: (-cos(rad), +sin(rad))
+  const g1Len = gLen * Math.sin(rad);
+  const g1x = cx - g1Len * Math.cos(rad);
+  const g1y = cy + g1Len * Math.sin(rad);
+  // G2 perpendicular into incline: (+sin(rad), +cos(rad))
+  const g2Len = gLen * Math.cos(rad);
+  const g2x = cx + g2Len * Math.sin(rad);
+  const g2y = cy + g2Len * Math.cos(rad);
+
+  // Dashed rectangle
+  ctx.save();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(g1x, g1y); ctx.lineTo(gx, gy);
+  ctx.moveTo(g2x, g2y); ctx.lineTo(gx, gy);
+  ctx.stroke();
+  ctx.restore();
+
+  // Angle theta between G and G2
+  if (angle > 8) {
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 34, Math.PI / 2 - rad, Math.PI / 2);
+    ctx.stroke();
+    drawText('θ', cx + 48 * Math.sin(rad / 2), cy + 48 * Math.cos(rad / 2), '#fbbf24', 13);
+    ctx.restore();
+  }
+
+  drawArrow(cx, cy, g1x, g1y, '#34d399', 3.6);
+  drawArrow(cx, cy, g2x, g2y, '#38bdf8', 3.6);
+  drawArrow(cx, cy, gx, gy, '#f87171', 4.2);
+
+  drawText(`G = ${G} N`, gx - 10, gy + 18, '#f87171', 14, 'right');
+  if (g1 > 1) drawText(`下滑 G₁ = ${g1.toFixed(1)} N`, g1x - 12, g1y - 12, '#34d399', 14, 'right');
+  if (g2 > 1) drawText(`压面 G₂ = ${g2.toFixed(1)} N`, g2x + 14, g2y + 8, '#38bdf8', 14, 'left');
+}
+
+// ================= MODULE 4: ORTHOGONAL PULL VS PUSH =================
+function drawMod4(w, h) {
+  drawGrid(w, h);
+  const { mode, m, F, angle, step } = state.m4;
+  const rad = angle * Math.PI / 180;
+  const G = m * 10;
+  const fx = F * Math.cos(rad);
+  const fy = F * Math.sin(rad);
+  const fn = mode === 'pull' ? Math.max(0, G - fy) : (G + fy);
+  const f = fx;
+
+  const groundY = h * 0.68;
+  const cx = w * 0.48, cy = groundY - 32;
+
+  // Ground
+  ctx.save();
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(w * 0.08, groundY); ctx.lineTo(w * 0.92, groundY); ctx.stroke();
+  for (let x = w * 0.1; x < w * 0.92; x += 16) {
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x - 8, groundY + 12); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Axes
+  if (step >= 2) {
+    drawArrow(cx - 170, cy, cx + 190, cy, 'rgba(148,163,184,0.45)', 1.5, true);
+    drawArrow(cx, cy + 135, cx, cy - 165, 'rgba(148,163,184,0.45)', 1.5, true);
+    drawText('x', cx + 198, cy, '#94a3b8', 13);
+    drawText('y', cx + 14, cy - 162, '#94a3b8', 13);
+  }
+
+  // Box
+  ctx.save();
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2.5;
+  ctx.fillRect(cx - 46, cy - 32, 92, 64);
+  ctx.strokeRect(cx - 46, cy - 32, 92, 64);
+  drawText(`${m} kg`, cx, cy, '#f8fafc', 15);
+  ctx.restore();
+
+  const scale = 1.05;
+  // G (down)
+  drawArrow(cx, cy, cx, cy + Math.min(130, G * scale), '#94a3b8', 3.4);
+  drawText(`G = ${G} N`, cx + 44, cy + Math.min(115, G * scale), '#cbd5e1', 14);
+
+  // FN (up)
+  const fnLen = Math.min(150, fn * scale);
+  drawArrow(cx, cy, cx, cy - fnLen, '#a78bfa', 3.6);
+  drawText(step >= 3 ? `支持力 Fₙ = ${fn.toFixed(1)} N` : '支持力 Fₙ = ?', cx - 14, cy - fnLen - 10, '#a78bfa', 14, 'right');
+
+  // Friction f (left)
+  const fLen = Math.min(140, f * 1.4);
+  drawArrow(cx, cy, cx - fLen, cy, '#fbbf24', 3.6);
+  drawText(step >= 3 ? `摩擦力 f = ${f.toFixed(1)} N` : '摩擦力 f = ?', cx - fLen - 10, cy - 16, '#fbbf24', 14, 'right');
+
+  // Applied force F
+  const fVis = Math.min(150, F * 1.8);
+  const fdx = fVis * Math.cos(rad);
+  const fdy = (mode === 'pull' ? -1 : 1) * fVis * Math.sin(rad);
+  drawArrow(cx, cy, cx + fdx, cy + fdy, '#f87171', 4.2);
+  drawText(`${mode === 'pull' ? '斜拉力' : '斜推力'} F = ${F} N`, cx + fdx + 14, cy + fdy, '#f87171', 14, 'left');
+
+  // Angle arc
+  ctx.save();
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  if (mode === 'pull') {
+    ctx.arc(cx, cy, 42, -rad, 0);
+    ctx.stroke();
+    drawText(`${angle}°`, cx + 58 * Math.cos(-rad / 2), cy + 58 * Math.sin(-rad / 2), '#fbbf24', 13);
+  } else {
+    ctx.arc(cx, cy, 42, 0, rad);
+    ctx.stroke();
+    drawText(`${angle}°`, cx + 58 * Math.cos(rad / 2), cy + 58 * Math.sin(rad / 2), '#fbbf24', 13);
+  }
+  ctx.restore();
+
+  // Split Fx, Fy
+  if (step >= 2) {
+    drawArrow(cx, cy, cx + fdx, cy, '#38bdf8', 3, true);
+    drawArrow(cx, cy, cx, cy + fdy, '#34d399', 3, true);
+    drawText(`Fₓ = ${fx.toFixed(1)} N`, cx + fdx, cy + (mode === 'pull' ? 18 : -18), '#38bdf8', 13);
+    drawText(`Fᵧ = ${fy.toFixed(1)} N（${mode === 'pull' ? '向上提' : '向下压'}）`, cx + 14, cy + fdy * 0.75, '#34d399', 13, 'left');
+  }
+
+  // Velocity badge
+  drawArrow(cx + 120, groundY - 120, cx + 185, groundY - 120, '#34d399', 2.4);
+  drawText('匀速向右运动 v', cx + 152, groundY - 138, '#34d399', 13);
+}
+
+function draw() {
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  ctx.clearRect(0, 0, w, h);
+  if (activeMod === 0) drawMod0(w, h);
+  else if (activeMod === 1) drawMod1(w, h);
+  else if (activeMod === 2) drawMod2(w, h);
+  else if (activeMod === 3) drawMod3(w, h);
+  else if (activeMod === 4) drawMod4(w, h);
+}
+
+// ================= CONTROL PANEL RENDERING =================
+function renderPanel() {
+  if (activeMod === 0) {
+    const { f1, f2, angle } = state.m0;
+    const rad = angle * Math.PI / 180;
+    const F = Math.sqrt(f1 * f1 + f2 * f2 + 2 * f1 * f2 * Math.cos(rad));
+    stageTitle.textContent = '① 力的合成：平行四边形定则 & 夹角规律';
+    stageTip.textContent = '拖动夹角滑块，亲眼看“夹角越大，内耗越大，合力越小”！';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 参数调节</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>分力 F₁（蓝）</span><span class="ctrl-val">${f1} N</span></div>
+          <input type="range" min="1" max="15" value="${f1}" oninput="state.m0.f1=+this.value;renderPanel();draw()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>分力 F₂（绿）</span><span class="ctrl-val">${f2} N</span></div>
+          <input type="range" min="1" max="15" value="${f2}" oninput="state.m0.f2=+this.value;renderPanel();draw()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>两力夹角 θ</span><span class="ctrl-val">${angle}°</span></div>
+          <input type="range" min="0" max="180" value="${angle}" oninput="state.m0.angle=+this.value;renderPanel();draw()">
+        </div>
+        <div class="btn-group">
+          <button class="btn-pill" onclick="state.m0={f1:8,f2:6,angle:0};renderPanel();draw()">0° 最大</button>
+          <button class="btn-pill" onclick="state.m0={f1:8,f2:6,angle:90};renderPanel();draw()">90° 勾股(6-8-10)</button>
+          <button class="btn-pill" onclick="state.m0={f1:10,f2:10,angle:120};renderPanel();draw()">120° 等大黄金角</button>
+          <button class="btn-pill" onclick="state.m0={f1:8,f2:6,angle:180};renderPanel();draw()">180° 最小</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 实时数据</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">当前合力 F</div><div class="m-val" style="color:var(--red)">${F.toFixed(1)} N</div></div>
+          <div class="metric"><div class="m-label">合力范围</div><div class="m-val" style="color:var(--green)">${Math.abs(f1 - f2)} ~ ${f1 + f2} N</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>💡 试听课必背口诀：</strong><br>
+        • 范围：|F₁ − F₂| ≤ F ≤ F₁ + F₂<br>
+        • 夹角越大，内耗越严重，合力越小！<br>
+        • 等大两力夹角 120° 时，合力 = 分力。
+      </div>`;
+  } else if (activeMod === 1) {
+    const { G, angle } = state.m1;
+    const T = G / (2 * Math.cos((angle / 2) * Math.PI / 180));
+    stageTitle.textContent = '② 破冰实验：为什么两只手永远拉不平挂重物的绳子？';
+    stageTip.textContent = '把两绳夹角慢慢拉到 160° 以上，看绳子拉力飙升！';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 实验调节（对应讲义 2.6 & 4.4）</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>吊灯/书本重力 G</span><span class="ctrl-val">${G} N</span></div>
+          <input type="range" min="10" max="100" step="10" value="${G}" oninput="state.m1.G=+this.value;renderPanel();draw()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>两根绳子总夹角 θ</span><span class="ctrl-val">${angle}°</span></div>
+          <input type="range" min="20" max="174" value="${angle}" oninput="state.m1.angle=+this.value;renderPanel();draw()">
+        </div>
+        <div class="btn-group">
+          <button class="btn-pill" onclick="state.m1={G:20,angle:60};renderPanel();draw()">60° 很轻松</button>
+          <button class="btn-pill" onclick="state.m1={G:20,angle:120};renderPanel();draw()">120° 讲义 4.4 原题</button>
+          <button class="btn-pill" onclick="state.m1={G:20,angle:166};renderPanel();draw()">166° 快拉断了！</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 实时受力</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">每根绳子拉力 T</div><div class="m-val" style="color:${angle >= 150 ? 'var(--red)' : 'var(--blue)'}">${T.toFixed(1)} N</div></div>
+          <div class="metric"><div class="m-label">单绳拉力 / 物重</div><div class="m-val" style="color:var(--amber)">${(T / G).toFixed(2)} 倍</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>💡 原理解密：</strong><br>
+        2T cos(θ/2) = G ⇒ <strong>T = G / [2 cos(θ/2)]</strong><br>
+        两绳的合力必须始终等于重力 G（不变），夹角越大内耗越惨，所以拉力 T 暴涨！
+      </div>`;
+  } else if (activeMod === 2) {
+    const { F, angle, refAxis } = state.m2;
+    const rad = angle * Math.PI / 180;
+    const fx = refAxis === 'horizontal' ? F * Math.cos(rad) : F * Math.sin(rad);
+    const fy = refAxis === 'vertical' ? F * Math.cos(rad) : F * Math.sin(rad);
+    stageTitle.textContent = '③ 拆力口诀仪：彻底消灭 sin / cos 恐惧症！';
+    stageTip.textContent = '点击切换“角挨着水平轴 / 竖直轴”，体会为什么绝不能死背！';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 拆力设置（对应讲义 2.1 & 2.2）</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>夹角 θ 紧挨着哪条轴？</span></div>
+          <div class="btn-group">
+            <button class="btn-pill ${refAxis === 'horizontal' ? 'active' : ''}" onclick="state.m2.refAxis='horizontal';renderPanel();draw()">挨着水平轴（拉箱子）</button>
+            <button class="btn-pill ${refAxis === 'vertical' ? 'active' : ''}" onclick="state.m2.refAxis='vertical';renderPanel();draw()">挨着竖直轴（防死背！）</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>原力大小 F</span><span class="ctrl-val">${F} N</span></div>
+          <input type="range" min="10" max="100" step="5" value="${F}" oninput="state.m2.F=+this.value;renderPanel();draw()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>夹角 θ</span><span class="ctrl-val">${angle}°</span></div>
+          <input type="range" min="0" max="90" value="${angle}" oninput="state.m2.angle=+this.value;renderPanel();draw()">
+        </div>
+        <div class="btn-group">
+          <button class="btn-pill" onclick="state.m2={F:50,angle:37,refAxis:'horizontal'};renderPanel();draw()">讲义 2.1（50N, 37°水平）</button>
+          <button class="btn-pill" onclick="state.m2={F:20,angle:60,refAxis:'vertical'};renderPanel();draw()">讲义 2.2（20N, 60°竖直）</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 分解结果</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">水平分力 Fₓ</div><div class="m-val" style="color:${refAxis === 'horizontal' ? 'var(--blue)' : 'var(--green)'}">${fx.toFixed(1)} N</div></div>
+          <div class="metric"><div class="m-label">竖直分力 Fᵧ</div><div class="m-val" style="color:${refAxis === 'vertical' ? 'var(--blue)' : 'var(--green)'}">${fy.toFixed(1)} N</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>🔑 唯一铁律（永不出错）：</strong><br>
+        • <span style="color:var(--blue)">挨着角</span>的边用 <strong>cos θ</strong><br>
+        • <span style="color:var(--green)">对着角</span>的边用 <strong>sin θ</strong><br>
+        当前：Fₓ = F ${refAxis === 'horizontal' ? 'cos' : 'sin'}${angle}°，Fᵧ = F ${refAxis === 'vertical' ? 'cos' : 'sin'}${angle}°
+      </div>`;
+  } else if (activeMod === 3) {
+    const { G, angle } = state.m3;
+    const rad = angle * Math.PI / 180;
+    const g1 = G * Math.sin(rad);
+    const g2 = G * Math.cos(rad);
+    stageTitle.textContent = '④ 斜面重力分解：倾角一变，两个分力一增一减';
+    stageTip.textContent = '把斜面调平（0°）或调陡（85°），一眼秒懂哪个是 sin、哪个是 cos！';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 斜面调节（对应讲义 2.4 & 4.1）</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>斜面倾角 θ</span><span class="ctrl-val">${angle}°</span></div>
+          <input type="range" min="0" max="85" value="${angle}" oninput="state.m3.angle=+this.value;renderPanel();draw()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>木块重力 G</span><span class="ctrl-val">${G} N</span></div>
+          <input type="range" min="20" max="200" step="10" value="${G}" oninput="state.m3.G=+this.value;renderPanel();draw()">
+        </div>
+        <div class="btn-group">
+          <button class="btn-pill" onclick="state.m3={G:100,angle:30};renderPanel();draw()">讲义 2.4（30°, 100N）</button>
+          <button class="btn-pill" onclick="state.m3={G:50,angle:37};renderPanel();draw()">讲义 4.1（37°, 50N）</button>
+          <button class="btn-pill" onclick="state.m3.angle=5;renderPanel();draw()">几乎平地</button>
+          <button class="btn-pill" onclick="state.m3.angle=82;renderPanel();draw()">几乎竖墙</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 两个分力的此消彼长</h3>
+        <div class="bar-row">
+          <div class="ctrl-label"><span style="color:var(--green)">下滑分力 G₁ = G sinθ</span><span class="ctrl-val">${g1.toFixed(1)} N</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(g1 / G * 100).toFixed(1)}%;background:var(--green)"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="ctrl-label"><span style="color:var(--blue)">压面分力 G₂ = G cosθ</span><span class="ctrl-val">${g2.toFixed(1)} N</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(g2 / G * 100).toFixed(1)}%;background:var(--blue)"></div></div>
+        </div>
+      </div>
+      <div class="warn-box">
+        ⚠️ <strong>期中必考防坑</strong>：G₂ 的效果是压紧斜面，但它<strong>不是</strong>木块对斜面的压力！G₁ 和 G₂ 的受力物体都是<strong>木块</strong>。
+      </div>`;
+  } else if (activeMod === 4) {
+    const { mode, m, F, angle, step } = state.m4;
+    const rad = angle * Math.PI / 180;
+    const G = m * 10;
+    const fx = F * Math.cos(rad);
+    const fy = F * Math.sin(rad);
+    const fn = mode === 'pull' ? Math.max(0, G - fy) : (G + fy);
+    stageTitle.textContent = '⑤ 正交分解实战台：斜拉 vs 斜推（4 步流水线）';
+    stageTip.textContent = '先选“② 拆出分力”让孩子口算，再点“③ 揭晓答案”核对！';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 场景与分步演示（对应讲义 3.1 & 3.2）</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>一键切换题型对比：</span></div>
+          <div class="btn-group">
+            <button class="btn-pill ${mode === 'pull' ? 'active' : ''}" onclick="state.m4.mode='pull';renderPanel();draw()">斜向上拉（例题 3.1）</button>
+            <button class="btn-pill ${mode === 'push' ? 'active' : ''}" onclick="state.m4.mode='push';renderPanel();draw()">斜向下推（实战 3.2）</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>课堂教学步进（防剧透）：</span></div>
+          <div class="btn-group">
+            <button class="btn-pill ${step === 1 ? 'active' : ''}" onclick="state.m4.step=1;renderPanel();draw()">① 只看原力</button>
+            <button class="btn-pill ${step === 2 ? 'active' : ''}" onclick="state.m4.step=2;renderPanel();draw()">② 拆出 Fₓ、Fᵧ</button>
+            <button class="btn-pill ${step === 3 ? 'active' : ''}" onclick="state.m4.step=3;renderPanel();draw()">③ 揭晓答案</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>外力大小 F</span><span class="ctrl-val">${F} N</span></div>
+          <input type="range" min="10" max="100" step="5" value="${F}" oninput="state.m4.F=+this.value;renderPanel();draw()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>夹角 θ</span><span class="ctrl-val">${angle}°</span></div>
+          <input type="range" min="0" max="60" value="${angle}" oninput="state.m4.angle=+this.value;renderPanel();draw()">
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 平衡方程结果（匀速：左=右，上=下）</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">支持力 Fₙ</div><div class="m-val" style="color:var(--purple)">${step >= 3 ? fn.toFixed(1) + ' N' : '先让孩子算！'}</div></div>
+          <div class="metric"><div class="m-label">滑动摩擦力 f</div><div class="m-val" style="color:var(--amber)">${step >= 3 ? fx.toFixed(1) + ' N' : '先让孩子算！'}</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>📝 当前平衡方程：</strong><br>
+        • 水平（左 = 右）：f = Fₓ = ${fx.toFixed(1)} N<br>
+        • 竖直（上 = 下）：${mode === 'pull'
+          ? `Fₙ + Fᵧ = G ⇒ Fₙ = ${G} − ${fy.toFixed(1)} = <strong>${step >= 3 ? fn.toFixed(1) + ' N' : '？'}</strong>`
+          : `Fₙ = G + Fᵧ ⇒ Fₙ = ${G} + ${fy.toFixed(1)} = <strong>${step >= 3 ? fn.toFixed(1) + ' N' : '？'}</strong>`}
+      </div>`;
+  }
+}
+
+document.querySelectorAll('#tabNav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabNav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeMod = +btn.dataset.mod;
+    renderPanel();
+    draw();
+  });
+});
+
+renderPanel();
+resize();
+</script>
+</body>
+</html>

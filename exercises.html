@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>高一物理《力的合成与分解》五关分层进阶习题册</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #1e293b;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 24px 0;
+    line-height: 1.65;
+    font-size: 14.5px;
+  }
+  .toolbar {
+    max-width: 840px;
+    margin: 0 auto 16px;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .toolbar button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .toolbar button.secondary { background: #475569; }
+  .toolbar button:hover { opacity: 0.9; }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 36px 44px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    margin: 0 0 6px;
+    color: #0f172a;
+  }
+  .subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .cheat-card {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .cheat-card h2 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    color: #1d4ed8;
+    border: none;
+    padding: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 10px;
+    background: #fff;
+    font-size: 13.5px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 10px;
+    text-align: center;
+  }
+  th { background: #dbeafe; color: #1e3a8a; }
+  .rules {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+  h2.level {
+    margin: 28px 0 14px;
+    padding: 7px 14px;
+    font-size: 16.5px;
+    border-left: 5px solid #2563eb;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 0 6px 6px 0;
+  }
+  h2.l1 { border-color: #d97706; background: #fffbeb; }
+  h2.l2 { border-color: #64748b; background: #f8fafc; }
+  h2.l3 { border-color: #ca8a04; background: #fefce8; }
+  h2.l4 { border-color: #0284c7; background: #f0f9ff; }
+  h2.l5 { border-color: #7c3aed; background: #f5f3ff; }
+  .q {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e2e8f0;
+    break-inside: avoid;
+  }
+  .q-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .q-text { flex: 1; }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-right: 4px;
+  }
+  .tag-base { background: #dbeafe; color: #1d4ed8; }
+  .tag-var { background: #dcfce7; color: #15803d; }
+  .tag-hard { background: #f3e8ff; color: #7e22ce; }
+  .fig {
+    flex-shrink: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px;
+    background: #fff;
+  }
+  .fig svg {
+    display: block;
+    max-width: 240px;
+    height: auto;
+  }
+  .blank-space {
+    height: 75px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  .ans {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  body.show-ans .ans { display: block; }
+  .ans strong { color: #b91c1c; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none !important; }
+    .page { box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div>📄 <strong>高一物理《力的合成与分解》24 题分层讲义</strong>（当前：<span id="modeLabel">学生打印版</span>）</div>
+  <div style="display:flex;gap:8px;">
+    <button onclick="toggleAns()">切换：显示/隐藏教师解析</button>
+    <button class="secondary" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+<div class="page">
+  <h1>高一物理（必修一）《力的合成与分解》五关进阶讲义</h1>
+  <div class="subtitle">姓名：______________　　日期：______________　　目标：从 30 分逆袭，彻底拿下受力分解与正交分解！</div>
+
+  <div class="cheat-card">
+    <h2>📌 物理专用《数学急救小卡片》（放手边随时查，今天不考背数！）</h2>
+    <table>
+      <tr><th>角度 θ</th><th>sin θ（对着角）</th><th>cos θ（挨着角）</th><th>速记提示</th></tr>
+      <tr><td><strong>30°</strong></td><td>1/2 = 0.5</td><td>√3/2 ≈ 0.866</td><td>30° 对边是斜边一半</td></tr>
+      <tr><td><strong>37°</strong></td><td><strong>0.6</strong> (3/5)</td><td><strong>0.8</strong> (4/5)</td><td>3-4-5 黄金直角三角形（小角对 3）</td></tr>
+      <tr><td><strong>45°</strong></td><td>√2/2 ≈ 0.707</td><td>√2/2 ≈ 0.707</td><td>等腰直角，两直角边相等</td></tr>
+      <tr><td><strong>53°</strong></td><td><strong>0.8</strong> (4/5)</td><td><strong>0.6</strong> (3/5)</td><td>3-4-5 黄金直角三角形（大角对 4）</td></tr>
+      <tr><td><strong>60°</strong></td><td>√3/2 ≈ 0.866</td><td>1/2 = 0.5</td><td>与 30° 刚好反过来</td></tr>
+    </table>
+    <ol class="rules">
+      <li><strong>合力范围</strong>：|F₁ − F₂| ≤ F ≤ F₁ + F₂（夹角越大，内耗越大，合力越小）。</li>
+      <li><strong>拆力绝招</strong>：画矩形框 → <strong>挨着角用 cos，对着角用 sin</strong>。</li>
+      <li><strong>正交分解 4 步流水线</strong>：① 画受力 → ② 建十字（让尽量多的力躺轴上）→ ③ 拆歪力 → ④ 列方程（左=右，上=下）。</li>
+    </ol>
+  </div>
+
+  <!-- LEVEL 1 -->
+  <h2 class="level l1">第一关：青铜筑基（力的合成与概念排雷 · 6 题）</h2>
+
+  <div class="q">
+    <strong>1.1 <span class="tag tag-base">概念排雷</span> 判断正误（对打 √，错打 ×）：</strong><br>
+    (1) 两个力的合力，一定比这两个分力中的任何一个都大。（　）<br>
+    (2) 两个分力的大小不变，它们的夹角越大，合力就越小。（　）<br>
+    (3) 物体受到分力 F₁、F₂ 作用时，受力分析图上还应该再画出一个合力 F。（　）<br>
+    (4) 两个力方向相同时合力最大，方向相反时合力最小。（　）<br>
+    (5) 合力与分力不是物体同时受到的力，而是“等效替代”关系。（　）
+    <div class="ans"><strong>【解析】</strong>(1)×（反向时可能比两个分力都小）；(2)√；(3)×（替身与本尊不能同时画）；(4)√；(5)√。</div>
+  </div>
+
+  <div class="q">
+    <strong>1.2 <span class="tag tag-base">母题</span></strong> 物体同时受到两个共点力 F₁ = 5 N 和 F₂ = 8 N 作用，这两个力的合力大小<strong>不可能</strong>是（　　）<br>
+    A. 2 N　　　B. 5 N　　　C. 10 N　　　D. 13 N
+    <div class="ans"><strong>【解析】A</strong>。范围 |8−5| ≤ F ≤ 8+5，即 3 N ≤ F ≤ 13 N，2 N 不在范围内。</div>
+  </div>
+
+  <div class="q">
+    <strong>1.3 <span class="tag tag-var">举一反三·变式1</span></strong> 已知分力 F₁ = 6 N，两力合力 F = 10 N，则另一个分力 F₂ 的大小范围是 ______ N ≤ F₂ ≤ ______ N。
+    <div class="ans"><strong>【解析】4 N ≤ F₂ ≤ 16 N</strong>。口诀：三力凑三角形，|10−6| ≤ F₂ ≤ 10+6。</div>
+  </div>
+
+  <div class="q">
+    <strong>1.4 <span class="tag tag-var">举一反三·变式2·三力范围</span></strong> 求下列每组<strong>三个共点力</strong>的合力最大值与最小值：<br>
+    (1) 3 N、5 N、7 N：最大 ______ N，最小 ______ N；<br>
+    (2) 3 N、5 N、10 N：最大 ______ N，最小 ______ N。
+    <div class="ans"><strong>【解析】</strong>(1) 最大 15 N，最小 <strong>0 N</strong>（3+5=8 &gt; 7，两小之和打得过最大，可抵消为 0）；(2) 最大 18 N，最小 <strong>2 N</strong>（3+5=8 &lt; 10，最小 = 10 − 8 = 2 N）。</div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>1.5 <span class="tag tag-base">母题·直角合成</span></strong> 如图所示，O 点受到水平向右的 F₁ = 6 N 和竖直向上的 F₂ = 8 N 作用，求这两个力的合力大小：______ N。
+        <div class="ans"><strong>【解析】10 N</strong>。互相垂直用勾股定理：F = √(6² + 8²) = 10 N（3-4-5 扩大 2 倍）。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" width="280" height="190" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <circle cx="70" cy="145" r="4" fill="#334155"/>
+  <line x1="70.0" y1="145.0" x2="200.0" y2="145.0" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="70.0" y1="145.0" x2="70.0" y2="35.0" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <rect x="70" y="131" width="14" height="14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text x="145.0" y="168.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">F₁ = 6 N</text>
+  <text x="40.0" y="88.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">F₂ = 8 N</text>
+  <text x="58.0" y="162.0" text-anchor="middle" font-size="13" fill="#334155">O</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>1.6 <span class="tag tag-var">举一反三·120°黄金结论</span></strong> 如图所示，两个大小均为 10 N 的力 F₁、F₂ 夹角为 120°。画出平行四边形并求合力大小：______ N。
+        <div class="ans"><strong>【解析】10 N</strong>（沿角平分线）。两等大力夹角 120° 时，组成两个等边三角形，<strong>合力 = 分力</strong>！</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" width="280" height="190" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <circle cx="140" cy="145" r="4" fill="#334155"/>
+  <line x1="140.0" y1="145.0" x2="55.0" y2="96.0" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="140.0" y1="145.0" x2="225.0" y2="96.0" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <path d="M 116 131 A 28 28 0 0 1 164 131" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="140.0" y="114.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">120°</text>
+  <text x="78.0" y="86.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">F₁ = 10 N</text>
+  <text x="202.0" y="86.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">F₂ = 10 N</text>
+  <text x="140.0" y="166.0" text-anchor="middle" font-size="13" fill="#334155">O</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 2 -->
+  <h2 class="level l2">第二关：白银破局（力的分解 · 消灭 sin/cos 恐惧 · 6 题）</h2>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>2.1 <span class="tag tag-base">母题·拉行李箱</span></strong> 如图，用 F = 50 N、与水平面成 37° 角的力斜向上拉行李箱。画矩形框分解：<br>
+        水平分力 Fₓ = ______________ = ______ N；<br>
+        竖直分力 Fᵧ = ______________ = ______ N。
+        <div class="ans"><strong>【解析】</strong>Fₓ = F cos37° = 50×0.8 = <strong>40 N</strong>；Fᵧ = F sin37° = 50×0.6 = <strong>30 N</strong>。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" height="180" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="25" y1="145" x2="275" y2="145" stroke="#334155" stroke-width="2"/>
+  <rect x="25" y="145" width="250" height="10" fill="url(#hatch)"/>
+  <g>
+    <rect x="73.0" y="107.0" width="64" height="38" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="105" y="131" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">行李箱</text>
+  </g>
+  <line x1="137" y1="115" x2="250" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="137.0" y1="115.0" x2="232.0" y2="43.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 178 115 A 41 41 0 0 0 170 90" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="196.0" y="107.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="212.0" y="42.0" text-anchor="start" font-size="14" fill="#dc2626" font-weight="bold">F = 50 N</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>2.2 <span class="tag tag-var">举一反三·换竖直角防死背</span></strong> 如图，力 F = 20 N 与<strong>竖直方向</strong>夹角为 60°。用口诀“挨着角用 cos，对着角用 sin”分解：<br>
+        竖直分力 Fᵧ = ______________ = ______ N；<br>
+        水平分力 Fₓ = ______________ = ______ N。
+        <div class="ans"><strong>【解析】</strong>60° 挨着竖直轴！Fᵧ = 20 cos60° = <strong>10 N</strong>；Fₓ = 20 sin60° = <strong>10√3 N</strong>。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" width="280" height="190" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="80" y1="155" x2="235" y2="155" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="80" y1="155" x2="80" y2="30" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="80" cy="155" r="4" fill="#334155"/>
+  <line x1="80.0" y1="155.0" x2="200.0" y2="86.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 80 115 A 40 40 0 0 1 115 135" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="106.0" y="112.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">60°</text>
+  <text x="206.0" y="80.0" text-anchor="start" font-size="14" fill="#dc2626" font-weight="bold">F = 20 N</text>
+  <text x="62.0" y="45.0" text-anchor="middle" font-size="12" fill="#64748b">竖直</text>
+  <text x="222.0" y="173.0" text-anchor="middle" font-size="12" fill="#64748b">水平</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>2.3 <span class="tag tag-var">举一反三·斜向下推</span></strong> 如图，用 F = 50 N、与水平成 37° 斜向下的力推木箱：<br>
+        水平分力 Fₓ = ______ N，方向：________；<br>
+        竖直分力 Fᵧ = ______ N，方向：________。
+        <div class="ans"><strong>【解析】</strong>Fₓ = <strong>40 N</strong>（水平向右）；Fᵧ = <strong>30 N</strong>（<strong>竖直向下</strong>！）。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" height="180" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="25" y1="145" x2="275" y2="145" stroke="#334155" stroke-width="2"/>
+  <rect x="25" y="145" width="250" height="10" fill="url(#hatch)"/>
+  <g>
+    <rect x="155.0" y="107.0" width="60" height="38" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="185" y="131" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">木箱</text>
+  </g>
+  <line x1="60" y1="115" x2="155" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="65.0" y1="48.0" x2="155.0" y2="115.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 118 115 A 37 37 0 0 1 125 93" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="104.0" y="108.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="88.0" y="44.0" text-anchor="start" font-size="14" fill="#dc2626" font-weight="bold">F = 50 N</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>2.4 <span class="tag tag-base">母题·斜面重力分解</span></strong> 如图，重力 G = 100 N 的木块放在 30° 斜面上，按效果分解：<br>
+        沿斜面向下的分力 G₁ = ______________ = ______ N；<br>
+        垂直斜面向下的分力 G₂ = ______________ = ______ N。
+        <div class="ans"><strong>【解析】</strong>G₁ = G sin30° = <strong>50 N</strong>；G₂ = G cos30° = <strong>50√3 N</strong>。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 195" width="300" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <polygon points="40,165 260,165 260,40" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <path d="M 85 165 A 45 45 0 0 0 79 143" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <text x="102.0" y="158.0" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">30°</text>
+  <g transform="rotate(-29.6 165 81)">
+    <rect x="141.0" y="66.0" width="48" height="30" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="165" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">m</text>
+  </g>
+  <line x1="165.0" y1="81.0" x2="165.0" y2="155.0" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <text x="198.0" y="138.0" text-anchor="start" font-size="13" fill="#dc2626" font-weight="bold">G = 100 N</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <strong>2.5 <span class="tag tag-var">举一反三·防坑选择</span></strong> 接 2.4 题，关于木块重力的两个分力 G₁ 和 G₂，下列说法正确的是（　　）<br>
+    A. 木块受到重力、支持力、摩擦力、下滑力四个力<br>
+    B. 分力 G₂ 就是木块对斜面的压力<br>
+    C. G₁ 和 G₂ 是重力的等效替代，受力物体仍是木块<br>
+    D. 斜面变陡（倾角 θ 增大）时，G₂ 会变大
+    <div class="ans"><strong>【解析】C</strong>。无单独“下滑力”；G₂ 作用在木块上而非斜面上；θ 变大时 cosθ 减小，G₂ 变小。</div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>2.6 <span class="tag tag-var">举一反三·生活应用</span></strong><br>
+        (1) 盘山公路为什么要修成“之”字形？（提示：用 G₁ = G sinθ 解释）<br>
+        答：____________________________________________________。<br>
+        (2) 如图，两根等长绳挂吊灯，若把两挂钩往两边挪远使夹角 θ 变大，每根绳的拉力 T 会 ______（选填“变大/变小/不变”）。
+        <div class="ans"><strong>【解析】</strong>(1) 减小坡度 θ，从而减小重力沿斜面向下的分力 G₁ = G sinθ，上坡更省力；(2) <strong>变大</strong>（合力等于灯重不变，夹角越大内耗越大）。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185" width="300" height="185" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="30" y1="30" x2="270" y2="30" stroke="#334155" stroke-width="2"/>
+  <rect x="30" y="20" width="240" height="10" fill="url(#hatch)"/>
+  <line x1="65" y1="30" x2="150" y2="105" stroke="#1d4ed8" stroke-width="2.4"/>
+  <line x1="235" y1="30" x2="150" y2="105" stroke="#1d4ed8" stroke-width="2.4"/>
+  <circle cx="150" cy="105" r="4" fill="#334155"/>
+  <line x1="150" y1="105" x2="150" y2="132" stroke="#334155" stroke-width="2"/>
+  <circle cx="150" cy="148" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+  <text x="150.0" y="153.0" text-anchor="middle" font-size="13" fill="#854d0e" font-weight="bold">灯</text>
+  <path d="M 122 80 A 37 37 0 0 1 178 80" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="150.0" y="72.0" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="bold">θ</text>
+  <text x="88.0" y="78.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">T</text>
+  <text x="212.0" y="78.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">T</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 3 -->
+  <h2 class="level l3">第三关：黄金实战（正交分解 4 步流水线 · 水平面 · 4 题，g = 10 m/s²）</h2>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>3.1 <span class="tag tag-base">母题·老师带练·斜拉匀速</span></strong> 如图，m = 10 kg 木箱，用 F = 50 N、与水平成 37° 斜向上的力拉着匀速向右运动。求支持力 Fₙ 和滑动摩擦力 f。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】</strong>G = 100 N；Fₓ = 40 N（右），Fᵧ = 30 N（上）。竖直：Fₙ + 30 = 100 ⇒ <strong>Fₙ = 70 N</strong>；水平：<strong>f = 40 N</strong>。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 185" width="320" height="185" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="25" y1="148" x2="295" y2="148" stroke="#334155" stroke-width="2"/>
+  <rect x="25" y="148" width="270" height="10" fill="url(#hatch)"/>
+  <g>
+    <rect x="82.0" y="108.0" width="66" height="40" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="115" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">10 kg</text>
+  </g>
+  <line x1="148" y1="118" x2="255" y2="118" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="148.0" y1="118.0" x2="240.0" y2="48.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 188 118 A 40 40 0 0 0 180 94" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="204.0" y="110.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="222.0" y="46.0" text-anchor="start" font-size="14" fill="#dc2626" font-weight="bold">F = 50 N</text>
+  <line x1="225.0" y1="134.0" x2="275.0" y2="134.0" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="250.0" y="128.0" text-anchor="middle" font-size="12" fill="#059669" font-weight="bold">匀速 v</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>3.2 <span class="tag tag-var">举一反三·独立实战·斜推匀速</span></strong> 如图，m = 10 kg 木箱，改用 F = 50 N、与水平成 37° 斜向下的力推着匀速向右运动。求支持力 Fₙ 和滑动摩擦力 f。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】</strong>G = 100 N；Fₓ = 40 N（右），Fᵧ = 30 N（<strong>向下</strong>）。竖直：Fₙ = 100 + 30 = <strong>130 N</strong>；水平：<strong>f = 40 N</strong>。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 185" width="320" height="185" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="25" y1="148" x2="295" y2="148" stroke="#334155" stroke-width="2"/>
+  <rect x="25" y="148" width="270" height="10" fill="url(#hatch)"/>
+  <g>
+    <rect x="142.0" y="108.0" width="66" height="40" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="175" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">10 kg</text>
+  </g>
+  <line x1="50" y1="118" x2="142" y2="118" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="55.0" y1="52.0" x2="142.0" y2="118.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 104 118 A 38 38 0 0 1 112 95" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="92.0" y="111.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="78.0" y="48.0" text-anchor="start" font-size="14" fill="#dc2626" font-weight="bold">F = 50 N</text>
+  <line x1="225.0" y1="128.0" x2="275.0" y2="128.0" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="250.0" y="120.0" text-anchor="middle" font-size="12" fill="#059669" font-weight="bold">匀速 v</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <strong>3.3 <span class="tag tag-var">举一反三·带 μ 期末母题</span></strong> 水平地面上质量 m = 11 kg 的木箱，动摩擦因数 μ = 0.5。现用与水平方向成 37° 斜向上的拉力 F 拉木箱使其匀速向右运动，求拉力 F 的大小。
+    <div class="blank-space"></div>
+    <div class="ans"><strong>【解析】F = 50 N</strong>。G = 110 N；Fₙ = 110 − 0.6F；f = μFₙ = 0.5(110 − 0.6F) = 55 − 0.3F；水平 0.8F = 55 − 0.3F ⇒ 1.1F = 55 ⇒ F = 50 N。</div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>3.4 <span class="tag tag-var">举一反三·三力正交合成</span></strong> 如图，三个共点力：F₁ = 10 N（与 +x 成 37°），F₂ = 4 N（沿 −x），F₃ = 3 N（沿 −y）。用正交分解法求合力大小和方向。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】</strong>F₁ₓ = 8 N，F₁ᵧ = 6 N；合并得 Fₓ = 8−4 = 4 N（+x），Fᵧ = 6−3 = 3 N（+y）；合力 <strong>F = √(4²+3²) = 5 N</strong>，与 +x 轴成 <strong>37°</strong> 斜向右上方。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 220" width="290" height="220" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="35.0" y1="125.0" x2="265.0" y2="125.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <line x1="135.0" y1="200.0" x2="135.0" y2="20.0" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <text x="268.0" y="130.0" text-anchor="start" font-size="13" fill="#64748b" font-weight="bold">x</text>
+  <text x="145.0" y="24.0" text-anchor="start" font-size="13" fill="#64748b" font-weight="bold">y</text>
+  <circle cx="135" cy="125" r="4" fill="#334155"/>
+  <line x1="135.0" y1="125.0" x2="225.0" y2="58.0" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <line x1="135.0" y1="125.0" x2="65.0" y2="125.0" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="135.0" y1="125.0" x2="135.0" y2="185.0" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <path d="M 173 125 A 38 38 0 0 0 165 102" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="188.0" y="116.0" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="222.0" y="50.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">F₁ = 10 N</text>
+  <text x="78.0" y="114.0" text-anchor="middle" font-size="13" fill="#1d4ed8" font-weight="bold">F₂ = 4 N</text>
+  <text x="172.0" y="178.0" text-anchor="middle" font-size="13" fill="#1d4ed8" font-weight="bold">F₃ = 3 N</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 4 -->
+  <h2 class="level l4">第四关：铂金进阶（斜面平衡 &amp; 双绳挂物 · 5 题）</h2>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>4.1 <span class="tag tag-base">母题·斜面静止</span></strong> 如图，m = 5 kg 的木块静止在 37° 粗糙斜面上。建沿斜面/垂直斜面坐标系，求支持力 Fₙ 和静摩擦力 f。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】</strong>G = 50 N；<strong>Fₙ = G cos37° = 40 N</strong>；<strong>f = G sin37° = 30 N</strong>（沿斜面向上）。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 195" width="300" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <polygon points="45,165 255,165 255,35" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <path d="M 88 165 A 43 43 0 0 0 79 140" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <text x="104.0" y="157.0" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">37°</text>
+  <g transform="rotate(-31.8 160 80)">
+    <rect x="136.0" y="65.0" width="48" height="30" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="160" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">5 kg</text>
+  </g>
+  <text x="155.0" y="42.0" text-anchor="middle" font-size="13" fill="#059669" font-weight="bold">静止</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>4.2 <span class="tag tag-var">举一反三·沿斜面匀速上拉</span></strong> 如图，m = 5 kg 木块放在 37° 斜面上（μ = 0.25），用沿斜面向上的拉力 F 使木块<strong>匀速上滑</strong>，求拉力 F。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】F = 40 N</strong>。Fₙ = 40 N ⇒ f = μFₙ = 10 N（⚠️ 沿斜面向下！）；沿斜面 F = G sin37° + f = 30 + 10 = 40 N。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 195" width="310" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <polygon points="45,165 265,165 265,35" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <path d="M 88 165 A 43 43 0 0 0 79 140" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <text x="104.0" y="157.0" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">37°</text>
+  <g transform="rotate(-30.6 155 86)">
+    <rect x="132.0" y="72.0" width="46" height="28" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="155" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">5 kg</text>
+  </g>
+  <line x1="174.0" y1="75.0" x2="232.0" y2="41.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <text x="220.0" y="34.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">F（匀速上滑）</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>4.3 <span class="tag tag-var">举一反三·水平推力压光滑斜面</span></strong> 如图，m = 4 kg 木块放在 37° <strong>光滑</strong>斜面上，用水平向右推力 F 使其静止，求推力 F 和支持力 Fₙ。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】F = 30 N，Fₙ = 50 N</strong>。沿斜面 F cos37° = G sin37° ⇒ 0.8F = 24 ⇒ F = 30 N；垂直斜面 Fₙ = G cos37° + F sin37° = 32 + 18 = 50 N。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 195" width="310" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <polygon points="55,165 265,165 265,35" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <path d="M 98 165 A 43 43 0 0 0 89 140" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <text x="114.0" y="157.0" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">37°</text>
+  <g transform="rotate(-31.8 165 81)">
+    <rect x="142.0" y="67.0" width="46" height="28" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="165" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">m</text>
+  </g>
+  <line x1="70.0" y1="81.0" x2="138.0" y2="81.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <text x="95.0" y="70.0" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="bold">水平推力 F</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>4.4 <span class="tag tag-base">母题·对称双绳挂物</span></strong> 如图，两轻绳挂重 G = 20 N 的物体，两绳与竖直方向夹角均为 60°。求两绳拉力 T₁、T₂。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】T₁ = T₂ = 20 N</strong>。2T cos60° = 20 ⇒ T = 20 N（也可直接用 1.6 题 120° 结论秒答）。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 195" width="300" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="25" y1="30" x2="275" y2="30" stroke="#334155" stroke-width="2"/>
+  <rect x="25" y="20" width="250" height="10" fill="url(#hatch)"/>
+  <line x1="55" y1="30" x2="150" y2="90" stroke="#1d4ed8" stroke-width="2.4"/>
+  <line x1="245" y1="30" x2="150" y2="90" stroke="#1d4ed8" stroke-width="2.4"/>
+  <line x1="150" y1="30" x2="150" y2="90" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <circle cx="150" cy="90" r="4" fill="#334155"/>
+  <line x1="150" y1="90" x2="150" y2="122" stroke="#334155" stroke-width="2"/>
+  <g>
+    <rect x="120.0" y="124.0" width="60" height="36" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="150" y="147" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">20 N</text>
+  </g>
+  <path d="M 122 72 A 33 33 0 0 1 150 57" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <path d="M 150 57 A 33 33 0 0 1 178 72" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="130.0" y="56.0" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">60°</text>
+  <text x="172.0" y="56.0" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">60°</text>
+  <text x="84.0" y="72.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">T₁</text>
+  <text x="216.0" y="72.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">T₂</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>4.5 <span class="tag tag-var">举一反三·非对称双绳</span></strong> 如图，挂重 G = 40 N 物体，左绳水平（T₁），右绳与竖直成 37°（T₂），结点静止。求 T₁、T₂。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】T₂ = 50 N，T₁ = 30 N</strong>。竖直：T₂ cos37° = 40 ⇒ T₂ = 50 N；水平：T₁ = T₂ sin37° = 30 N。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 195" width="300" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="35" y1="25" x2="35" y2="170" stroke="#334155" stroke-width="2"/>
+  <rect x="25" y="25" width="10" height="145" fill="url(#hatch)"/>
+  <line x1="35" y1="25" x2="265" y2="25" stroke="#334155" stroke-width="2"/>
+  <rect x="35" y="15" width="230" height="10" fill="url(#hatch)"/>
+  <line x1="35" y1="105" x2="145" y2="105" stroke="#1d4ed8" stroke-width="2.4"/>
+  <line x1="145" y1="105" x2="205" y2="25" stroke="#1d4ed8" stroke-width="2.4"/>
+  <line x1="145" y1="25" x2="145" y2="105" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <circle cx="145" cy="105" r="4" fill="#334155"/>
+  <line x1="145" y1="105" x2="145" y2="132" stroke="#334155" stroke-width="2"/>
+  <g>
+    <rect x="114.0" y="134.0" width="62" height="36" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="145" y="157" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">40 N</text>
+  </g>
+  <path d="M 145 68 A 37 37 0 0 1 167 75" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="164.0" y="62.0" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="88.0" y="96.0" text-anchor="middle" font-size="13" fill="#1d4ed8" font-weight="bold">T₁（水平）</text>
+  <text x="200.0" y="74.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">T₂</text>
+</svg>
+</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 5 -->
+  <h2 class="level l5">第五关：钻石挑战（拔高冲刺 · 3 题）</h2>
+
+  <div class="q">
+    <strong>5.1 <span class="tag tag-hard">动态直觉</span></strong> 做单杠引体向上时，两手“与肩同宽”更省力，还是“张得很开”更省力？请说明理由。
+    <div class="ans"><strong>【解析】与肩同宽更省力</strong>。两手臂合力必须等于体重（不变），张得越开夹角越大、内耗越严重，每只手臂拉力越大。</div>
+  </div>
+
+  <div class="q">
+    <strong>5.2 <span class="tag tag-hard">省力思维</span></strong> 粗糙地面拉重箱子，为什么斜向上拉通常比水平拉省力？是不是拉的角度越接近 90° 越省力？
+    <div class="ans"><strong>【解析】</strong>斜向上拉有竖直分力 F sinθ 减小压力 Fₙ 从而减小摩擦力；但若接近 90°，水平分力 F cosθ 趋近于 0，相当于硬抱起来，反而费力。</div>
+  </div>
+
+  <div class="q">
+    <div class="q-row">
+      <div class="q-text">
+        <strong>5.3 <span class="tag tag-hard">综合压轴·竖直粗糙墙面</span></strong> 如图，m = 2 kg 木块靠在竖直粗糙墙面上，用 F = 50 N、与水平成 37° 斜向上的推力压住使其静止。求：<br>
+        (1) 墙面对木块的支持力 Fₙ 的大小和方向；<br>
+        (2) 静摩擦力 f 的大小和方向（⚠️ 小心朝上还是朝下！）。
+        <div class="blank-space"></div>
+        <div class="ans"><strong>【解析】</strong>G = 20 N；Fₓ = 40 N（右），Fᵧ = 30 N（上）。<br>(1) <strong>Fₙ = 40 N</strong>（水平向左）；<br>(2) 因 Fᵧ = 30 N &gt; G = 20 N，木块有<strong>向上滑</strong>的趋势，故静摩擦力<strong>竖直向下</strong>，f = 30 − 20 = <strong>10 N</strong>。</div>
+      </div>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 195" width="280" height="195" style="background:#ffffff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <line x1="215" y1="20" x2="215" y2="175" stroke="#334155" stroke-width="2.2"/>
+  <rect x="215" y="20" width="12" height="155" fill="url(#hatch)"/>
+  <g>
+    <rect x="170.0" y="69.0" width="44" height="52" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="192" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">2 kg</text>
+  </g>
+  <line x1="65" y1="105" x2="170" y2="105" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="82.0" y1="168.0" x2="170.0" y2="105.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <path d="M 132 105 A 38 38 0 0 0 140 127" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="118.0" y="122.0" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">37°</text>
+  <text x="90.0" y="165.0" text-anchor="end" font-size="13" fill="#dc2626" font-weight="bold">F = 50 N</text>
+  <text x="248.0" y="95.0" text-anchor="middle" font-size="12" fill="#64748b">竖直</text>
+  <text x="248.0" y="112.0" text-anchor="middle" font-size="12" fill="#64748b">墙面</text>
+</svg>
+</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleAns() {
+  document.body.classList.toggle('show-ans');
+  document.getElementById('modeLabel').textContent =
+    document.body.classList.contains('show-ans') ? '教师解析版' : '学生打印版';
+}
+</script>
+</body>
+</html>
