@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高一物理网课互动动画：传送带滑块问题</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #263349;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --red: #f87171;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: #0b1120;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16.5px;
+    font-weight: bold;
+  }
+  .brand span.badge {
+    background: linear-gradient(135deg, #059669, #0ea5e9);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: normal;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav.tabs button, nav.tabs a {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); border-color: #475569; }
+  nav.tabs button.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+  }
+  nav.tabs a.back-link {
+    background: #334155;
+    color: #e2e8f0;
+  }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 375px;
+    min-height: 0;
+  }
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 18px 16px;
+    gap: 10px;
+    background: radial-gradient(circle at center, #162033 0%, #0f172a 100%);
+  }
+  .stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stage-title { font-size: 17px; font-weight: bold; color: #f1f5f9; }
+  .status-pill {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--blue);
+  }
+  .status-pill.mutate {
+    background: rgba(248, 113, 113, 0.22);
+    border-color: #f87171;
+    color: #fecaca;
+    animation: pulse 1s infinite alternate;
+  }
+  @keyframes pulse {
+    from { box-shadow: 0 0 4px rgba(248,113,113,0.3); }
+    to { box-shadow: 0 0 14px rgba(248,113,113,0.75); }
+  }
+  .canvases {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 58% 42%;
+    gap: 10px;
+    min-height: 0;
+  }
+  .canvas-card {
+    position: relative;
+    background: #0b1222;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .playbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .playbar button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .playbar button.sec { background: #334155; color: #e2e8f0; }
+  .playbar button.warn { background: #d97706; }
+  .playbar button.active-tog { background: #059669; }
+  aside.controls {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card h3 {
+    font-size: 13.5px;
+    color: var(--blue);
+    margin-bottom: 9px;
+  }
+  .ctrl-row { margin-bottom: 10px; }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: #e2e8f0;
+  }
+  .ctrl-val { font-weight: bold; color: var(--amber); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    width: 100%;
+    height: 28px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+    touch-action: pan-x;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .btn-pill {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-pill:hover { background: #334155; color: #fff; }
+  .btn-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: bold; }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .metric {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .metric .m-label { font-size: 11.5px; color: var(--muted); }
+  .metric .m-val { font-size: 16.5px; font-weight: bold; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .formula-box {
+    background: #0f172a;
+    border-left: 3px solid var(--green);
+    padding: 9px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.8px;
+    line-height: 1.65;
+    color: #e2e8f0;
+  }
+  .warn-box {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 58vh 1fr; }
+    aside.controls { border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    🔄 高一物理网课互动动画
+    <span class="badge">第 2 课 · 传送带滑块专题</span>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button class="active" data-mode="horiz_zero">① 水平轻放（短带vs长带）</button>
+    <button data-mode="horiz_v0">② 水平初速度（减速/反向）</button>
+    <button data-mode="incline_down">③ 倾斜向下（共速突变！）</button>
+    <button data-mode="incline_up">④ 倾斜向上运货</button>
+    <a class="back-link" href="./index.html">← 第1课：力合成与分解</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage-wrap">
+    <div class="stage-top">
+      <div class="stage-title" id="stageTitle">① 水平传送带：轻放初速度为 0（观察共速瞬间摩擦力消失！）</div>
+      <div class="status-pill" id="statusPill">准备就绪 · 点击播放</div>
+    </div>
+
+    <div class="canvases">
+      <div class="canvas-card"><canvas id="simCanvas"></canvas></div>
+      <div class="canvas-card"><canvas id="vtCanvas"></canvas></div>
+    </div>
+
+    <div class="playbar">
+      <button id="btnPlay" onclick="togglePlay()">▶ 开始播放</button>
+      <button class="sec" onclick="resetSim()">↺ 重置</button>
+      <button class="warn" id="btnPauseSync" onclick="togglePauseOnSync()">⏸ 共速瞬间自动暂停：开</button>
+      <button class="sec" id="btnSlow" onclick="toggleSlow()">🐢 慢动作(0.4x)：关</button>
+    </div>
+  </section>
+
+  <aside class="controls" id="controlPanel"></aside>
+</main>
+
+<script>
+const simCanvas = document.getElementById('simCanvas');
+const sctx = simCanvas.getContext('2d');
+const vtCanvas = document.getElementById('vtCanvas');
+const vctx = vtCanvas.getContext('2d');
+const panel = document.getElementById('controlPanel');
+const stageTitle = document.getElementById('stageTitle');
+const statusPill = document.getElementById('statusPill');
+
+const g = 10;
+let mode = 'horiz_zero';
+let running = false;
+let slowMo = false;
+let pauseOnSync = true;
+let lastTs = 0;
+
+// Simulation parameters (all in SI units: m, s, m/s, N)
+const params = {
+  L: 10,        // belt length (m)
+  vb: 4,        // belt speed along +x (m/s), for incline_down +x is down incline, incline_up +x is up incline
+  v0: 0,        // initial block velocity along +x (m/s)
+  mu: 0.2,      // friction coeff
+  theta: 37     // incline angle (deg), used in incline modes
+};
+
+// Dynamic state
+let sim = {
+  t: 0,
+  x: 0,         // block position along belt (0 to L)
+  v: 0,         // block velocity along +x
+  a: 0,         // current acceleration
+  fDir: 0,      // +1 along +x, -1 along -x, 0 none
+  fMag: 0,      // N (per kg, i.e., f/m = |a_f|)
+  fType: '无摩擦',
+  beltOffset: 0,
+  synced: false,
+  justMutated: false,
+  finished: false,
+  scratchMin: 0, // relative displacement min (x_block - x_belt)
+  scratchMax: 0, // relative displacement max
+  xbelt: 0,
+  history: []    // [{t, v, vb}]
+};
+
+function getSinCos() {
+  if (mode === 'horiz_zero' || mode === 'horiz_v0') return { s: 0, c: 1, tan: 0 };
+  if (params.theta === 37) return { s: 0.6, c: 0.8, tan: 0.75 };
+  if (params.theta === 53) return { s: 0.8, c: 0.6, tan: 4/3 };
+  if (params.theta === 30) return { s: 0.5, c: Math.sqrt(3)/2, tan: 1/Math.sqrt(3) };
+  const r = params.theta * Math.PI / 180;
+  return { s: Math.sin(r), c: Math.cos(r), tan: Math.tan(r) };
+}
+
+function computePhysics(v) {
+  const { vb, mu } = params;
+  const { s, c } = getSinCos();
+  const eps = 0.04;
+  // Gravity component along +x:
+  // horiz: 0; incline_down (+x is down): +g*s; incline_up (+x is up): -g*s
+  const aG = mode === 'incline_down' ? (g * s) : (mode === 'incline_up' ? (-g * s) : 0);
+  const fMax = mu * g * c; // max friction per unit mass
+
+  if (Math.abs(v - vb) <= eps) {
+    // At common speed! Check if static friction can hold it!
+    if (Math.abs(aG) <= fMax + 1e-6) {
+      // Static friction holds block with belt!
+      const aF = -aG;
+      return {
+        a: 0,
+        fMag: Math.abs(aF),
+        fDir: Math.abs(aF) < 1e-4 ? 0 : Math.sign(aF),
+        fType: Math.abs(aF) < 1e-4 ? '共速：摩擦力=0（消失！）' : '共速：静摩擦力（跟着匀速）',
+        isStatic: true
+      };
+    } else {
+      // Cannot hold! Block slides relative to belt in direction of aG
+      const slideDir = Math.sign(aG);
+      const aF = -slideDir * fMax;
+      return {
+        a: aG + aF,
+        fMag: fMax,
+        fDir: -slideDir,
+        fType: '共速后拉不住！滑动摩擦力反向！',
+        isStatic: false
+      };
+    }
+  } else {
+    // Sliding relative to belt: v_rel = v - vb
+    const rel = v - vb;
+    const fDir = rel < 0 ? +1 : -1;
+    const aF = fDir * fMax;
+    const fLabel = fDir > 0 ? '滑动摩擦力（沿传送带正向，动力）' : '滑动摩擦力（沿传送带反向，阻力）';
+    return {
+      a: aG + aF,
+      fMag: fMax,
+      fDir,
+      fType: fLabel,
+      isStatic: false
+    };
+  }
+}
+
+function resetSim() {
+  running = false;
+  document.getElementById('btnPlay').textContent = '▶ 开始播放';
+  const startX = (mode === 'horiz_v0' && params.v0 < 0) ? params.L * 0.78 : 0;
+  sim = {
+    t: 0,
+    x: startX,
+    v: params.v0,
+    a: 0,
+    fDir: 0,
+    fMag: 0,
+    fType: '',
+    beltOffset: 0,
+    synced: false,
+    justMutated: false,
+    finished: false,
+    scratchMin: 0,
+    scratchMax: 0,
+    xbelt: 0,
+    history: [{ t: 0, v: params.v0, vb: params.vb }]
+  };
+  const p0 = computePhysics(sim.v);
+  sim.a = p0.a; sim.fDir = p0.fDir; sim.fMag = p0.fMag; sim.fType = p0.fType;
+  updateStatusPill('准备就绪 · 点击播放', false);
+  renderPanel();
+  drawAll();
+}
+
+function updateStatusPill(text, isMutate) {
+  statusPill.textContent = text;
+  statusPill.className = 'status-pill' + (isMutate ? ' mutate' : '');
+}
+
+function togglePlay() {
+  if (sim.finished) resetSim();
+  running = !running;
+  document.getElementById('btnPlay').textContent = running ? '⏸ 暂停' : '▶ 继续播放';
+  if (running) {
+    lastTs = performance.now();
+    requestAnimationFrame(loop);
+  }
+}
+
+function togglePauseOnSync() {
+  pauseOnSync = !pauseOnSync;
+  const btn = document.getElementById('btnPauseSync');
+  btn.textContent = `⏸ 共速瞬间自动暂停：${pauseOnSync ? '开' : '关'}`;
+  btn.className = pauseOnSync ? 'warn' : 'sec';
+}
+
+function toggleSlow() {
+  slowMo = !slowMo;
+  const btn = document.getElementById('btnSlow');
+  btn.textContent = `🐢 慢动作(0.4x)：${slowMo ? '开' : '关'}`;
+  btn.className = slowMo ? 'active-tog' : 'sec';
+}
+
+function loop(ts) {
+  if (!running) return;
+  const rawDt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  const dt = rawDt * (slowMo ? 0.4 : 1.0);
+
+  // Sub-step for exact sync detection
+  const subSteps = 8;
+  const h = dt / subSteps;
+  for (let i = 0; i < subSteps; i++) {
+    const prevRel = sim.v - params.vb;
+    const phys = computePhysics(sim.v);
+    sim.a = phys.a;
+    sim.fDir = phys.fDir;
+    sim.fMag = phys.fMag;
+    sim.fType = phys.fType;
+
+    let nextV = sim.v + sim.a * h;
+    const nextRel = nextV - params.vb;
+
+    // Detect crossing v = vb (共速突变瞬间!)
+    if (!sim.synced && ((prevRel < 0 && nextRel >= 0) || (prevRel > 0 && nextRel <= 0))) {
+      nextV = params.vb;
+      sim.v = nextV;
+      sim.synced = true;
+      sim.justMutated = true;
+      const pAfter = computePhysics(sim.v);
+      sim.a = pAfter.a; sim.fDir = pAfter.fDir; sim.fMag = pAfter.fMag; sim.fType = pAfter.fType;
+      sim.history.push({ t: sim.t, v: sim.v, vb: params.vb });
+      if (pauseOnSync) {
+        running = false;
+        document.getElementById('btnPlay').textContent = '▶ 继续观察后续运动';
+        updateStatusPill(`⚡ 共速突变！${sim.fType}`, true);
+        renderPanel();
+        drawAll();
+        return;
+      }
+    }
+
+    sim.x += (sim.v + nextV) * 0.5 * h;
+    sim.v = nextV;
+    sim.t += h;
+    sim.xbelt += params.vb * h;
+    sim.beltOffset = (sim.beltOffset + params.vb * h) % 1000;
+
+    // Scratch tracking (relative position of block on belt surface)
+    const relPos = (sim.x - (mode === 'horiz_v0' && params.v0 < 0 ? params.L * 0.78 : 0)) - sim.xbelt;
+    if (relPos < sim.scratchMin) sim.scratchMin = relPos;
+    if (relPos > sim.scratchMax) sim.scratchMax = relPos;
+
+    // Boundary check
+    if (sim.x >= params.L || sim.x < -0.5 || sim.t > 12) {
+      sim.x = Math.max(-0.5, Math.min(params.L, sim.x));
+      sim.finished = true;
+      running = false;
+      document.getElementById('btnPlay').textContent = '↺ 重新播放';
+      const endMsg = sim.x >= params.L ? (sim.synced ? '到达右端（已共速）' : '到达右端（未共速就冲出！）') : '滑出左端！';
+      updateStatusPill(`🏁 运动结束：${endMsg}`, false);
+      break;
+    }
+  }
+
+  sim.history.push({ t: sim.t, v: sim.v, vb: params.vb });
+  if (!sim.finished) {
+    updateStatusPill(sim.fType, sim.justMutated);
+  }
+  renderPanel();
+  drawAll();
+  if (running) requestAnimationFrame(loop);
+}
+
+// ================= DRAWING =================
+function resize() {
+  for (const c of [simCanvas, vtCanvas]) {
+    const r = c.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    c.width = r.width * dpr;
+    c.height = r.height * dpr;
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  drawAll();
+}
+window.addEventListener('resize', resize);
+
+function drawArrow(c, x1, y1, x2, y2, color, width = 3.5) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L = Math.hypot(dx, dy);
+  if (L < 3) return;
+  const ang = Math.atan2(dy, dx);
+  const head = Math.min(12, L * 0.4);
+  c.save();
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = width; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - head * 0.7 * Math.cos(ang), y2 - head * 0.7 * Math.sin(ang)); c.stroke();
+  c.beginPath();
+  c.moveTo(x2, y2);
+  c.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+  c.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+  c.closePath(); c.fill();
+  c.restore();
+}
+
+function drawText(c, txt, x, y, color = '#f8fafc', size = 13, align = 'center', bold = true) {
+  c.save();
+  c.fillStyle = color;
+  c.font = `${bold ? 'bold ' : ''}${size}px "Microsoft YaHei", sans-serif`;
+  c.textAlign = align;
+  c.textBaseline = 'middle';
+  c.fillText(txt, x, y);
+  c.restore();
+}
+
+function drawSim() {
+  const rect = simCanvas.getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  sctx.clearRect(0, 0, w, h);
+
+  // Subtle grid
+  sctx.strokeStyle = 'rgba(148,163,184,0.06)';
+  sctx.lineWidth = 1;
+  for (let x = 32; x < w; x += 32) { sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, h); sctx.stroke(); }
+  for (let y = 32; y < h; y += 32) { sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(w, y); sctx.stroke(); }
+
+  const isIncline = (mode === 'incline_down' || mode === 'incline_up');
+  const angDeg = isIncline ? params.theta : 0;
+  // In incline_down, belt goes from top-left to bottom-right (+angle in canvas coords)
+  // In incline_up, belt goes from bottom-left to top-right (-angle in canvas coords)
+  const rotRad = mode === 'incline_down' ? (angDeg * Math.PI / 180)
+               : (mode === 'incline_up' ? (-angDeg * Math.PI / 180) : 0);
+
+  const beltPx = Math.min(w * 0.72, isIncline ? h * 1.15 : 560);
+  const pxPerM = beltPx / params.L;
+  const beltThick = 34;
+
+  sctx.save();
+  sctx.translate(w * 0.5, h * 0.54);
+  sctx.rotate(rotRad);
+
+  const x0 = -beltPx / 2;
+  const x1 = beltPx / 2;
+  const rWheel = beltThick / 2;
+
+  // Belt body
+  sctx.fillStyle = '#334155';
+  sctx.strokeStyle = '#64748b';
+  sctx.lineWidth = 2.5;
+  sctx.beginPath();
+  sctx.roundRect(x0 - rWheel, -rWheel, beltPx + beltThick, beltThick, rWheel);
+  sctx.fill();
+  sctx.stroke();
+
+  // Moving ticks on belt top surface
+  const tickStep = 28;
+  const shift = (sim.beltOffset * pxPerM) % tickStep;
+  sctx.strokeStyle = '#94a3b8';
+  sctx.lineWidth = 2;
+  for (let tx = x0 + shift; tx <= x1; tx += tickStep) {
+    sctx.beginPath();
+    sctx.moveTo(tx, -rWheel + 2);
+    sctx.lineTo(tx, -rWheel + 9);
+    sctx.stroke();
+  }
+
+  // Wheels
+  for (const wx of [x0, x1]) {
+    sctx.fillStyle = '#1e293b';
+    sctx.strokeStyle = '#94a3b8';
+    sctx.lineWidth = 2.5;
+    sctx.beginPath(); sctx.arc(wx, 0, rWheel - 3, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
+    // Spokes rotating
+    const wheelAng = (sim.beltOffset * pxPerM) / (rWheel - 3);
+    sctx.strokeStyle = '#38bdf8';
+    sctx.lineWidth = 2;
+    sctx.beginPath();
+    sctx.moveTo(wx - 8 * Math.cos(wheelAng), -8 * Math.sin(wheelAng));
+    sctx.lineTo(wx + 8 * Math.cos(wheelAng), 8 * Math.sin(wheelAng));
+    sctx.stroke();
+  }
+
+  // Scratch mark on belt surface! (black/amber thick glowing streak showing relative slip)
+  const initX = (mode === 'horiz_v0' && params.v0 < 0) ? params.L * 0.78 : 0;
+  const scratchStartBeltX = initX + sim.xbelt + sim.scratchMin;
+  const scratchEndBeltX = initX + sim.xbelt + sim.scratchMax;
+  const sxA = Math.max(x0, Math.min(x1, x0 + scratchStartBeltX * pxPerM));
+  const sxB = Math.max(x0, Math.min(x1, x0 + scratchEndBeltX * pxPerM));
+  if (sxB - sxA > 2) {
+    sctx.strokeStyle = '#fbbf24';
+    sctx.lineWidth = 5;
+    sctx.beginPath();
+    sctx.moveTo(sxA, -rWheel);
+    sctx.lineTo(sxB, -rWheel);
+    sctx.stroke();
+  }
+
+  // Belt speed indicator below belt
+  drawArrow(sctx, -50, rWheel + 22, 50, rWheel + 22, '#38bdf8', 2.8);
+  drawText(sctx, `传送带 v带 = ${params.vb.toFixed(1)} m/s`, 0, rWheel + 38, '#38bdf8', 12.5);
+
+  // Block on belt
+  const bx = x0 + sim.x * pxPerM;
+  const bw = 44, bh = 30;
+  const by = -rWheel - bh;
+  sctx.fillStyle = sim.synced ? '#065f46' : '#1d4ed8';
+  sctx.strokeStyle = '#e2e8f0';
+  sctx.lineWidth = 2.2;
+  sctx.beginPath();
+  sctx.roundRect(bx - bw / 2, by, bw, bh, 4);
+  sctx.fill();
+  sctx.stroke();
+  drawText(sctx, 'm', bx, by + bh / 2, '#fff', 13);
+
+  // Velocity arrow of block (above block)
+  if (Math.abs(sim.v) > 0.08) {
+    const vLen = Math.min(90, Math.abs(sim.v) * 14) * Math.sign(sim.v);
+    drawArrow(sctx, bx, by - 12, bx + vLen, by - 12, '#34d399', 3);
+    drawText(sctx, `v=${sim.v.toFixed(1)}`, bx + vLen * 0.5, by - 26, '#34d399', 12);
+  }
+
+  // Friction arrow (right at bottom contact of block!)
+  if (sim.fDir !== 0 && sim.fMag > 0.05) {
+    const fLen = Math.min(82, 26 + sim.fMag * 8) * sim.fDir;
+    const fColor = sim.fDir > 0 ? '#f87171' : '#fbbf24';
+    drawArrow(sctx, bx, -rWheel - 3, bx + fLen, -rWheel - 3, fColor, 4);
+    drawText(sctx, sim.synced && sim.a === 0 ? 'f静' : 'f滑', bx + fLen + 14 * sim.fDir, -rWheel - 14, fColor, 13);
+  } else {
+    drawText(sctx, 'f = 0', bx, -rWheel - bh - 36, '#94a3b8', 12);
+  }
+
+  // Angle label if incline
+  if (isIncline) {
+    drawText(sctx, `倾角 θ = ${params.theta}°`, x0 + 48, rWheel + 22, '#fbbf24', 12.5);
+  }
+  sctx.restore();
+
+  // Top-left live HUD
+  const scratchLen = sim.scratchMax - sim.scratchMin;
+  drawText(sctx, `时间 t = ${sim.t.toFixed(2)} s   |   滑块位移 x = ${sim.x.toFixed(2)} m   |   划痕长度 Δx = ${scratchLen.toFixed(2)} m`, 16, 20, '#e2e8f0', 13, 'left');
+}
+
+function drawVT() {
+  const rect = vtCanvas.getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  vctx.clearRect(0, 0, w, h);
+
+  const padL = 52, padR = 26, padT = 26, padB = 30;
+  const gw = w - padL - padR;
+  const gh = h - padT - padB;
+
+  const tMax = Math.max(4, Math.ceil(sim.t + 1));
+  const vMin = (mode === 'horiz_v0' && params.v0 < 0) ? Math.min(-6, params.v0 - 1) : 0;
+  const vMax = Math.max(8, params.vb + 3, params.v0 + 2, sim.v + 2);
+
+  const tx = t => padL + (t / tMax) * gw;
+  const ty = v => padT + ((vMax - v) / (vMax - vMin)) * gh;
+
+  // Axes
+  const yZero = ty(0);
+  drawArrow(vctx, padL, padT + gh, padL, padT - 10, '#94a3b8', 1.8);
+  drawArrow(vctx, padL, yZero, padL + gw + 10, yZero, '#94a3b8', 1.8);
+  drawText(vctx, 'v (m/s)', padL - 6, padT - 12, '#cbd5e1', 12, 'right');
+  drawText(vctx, 't (s)', padL + gw + 6, yZero + 14, '#cbd5e1', 12, 'right');
+  drawText(vctx, '实时 v-t 图像（阴影面积 = 划痕相对位移 Δx！）', padL + gw * 0.5, 14, '#fbbf24', 12.5);
+
+  // Dashed belt velocity line v = vb
+  const yBelt = ty(params.vb);
+  vctx.save();
+  vctx.strokeStyle = '#38bdf8';
+  vctx.lineWidth = 2;
+  vctx.setLineDash([6, 4]);
+  vctx.beginPath(); vctx.moveTo(padL, yBelt); vctx.lineTo(padL + gw, yBelt); vctx.stroke();
+  vctx.restore();
+  drawText(vctx, `v带=${params.vb}`, padL - 6, yBelt, '#38bdf8', 11.5, 'right');
+
+  // Shaded area between v_block and v_belt (= relative displacement!)
+  if (sim.history.length > 1) {
+    vctx.save();
+    vctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+    vctx.beginPath();
+    vctx.moveTo(tx(sim.history[0].t), yBelt);
+    for (const pt of sim.history) vctx.lineTo(tx(pt.t), ty(pt.v));
+    vctx.lineTo(tx(sim.history[sim.history.length - 1].t), yBelt);
+    vctx.closePath();
+    vctx.fill();
+    vctx.restore();
+
+    // Block v(t) curve
+    vctx.save();
+    vctx.strokeStyle = '#34d399';
+    vctx.lineWidth = 3;
+    vctx.beginPath();
+    sim.history.forEach((pt, idx) => {
+      if (idx === 0) vctx.moveTo(tx(pt.t), ty(pt.v));
+      else vctx.lineTo(tx(pt.t), ty(pt.v));
+    });
+    vctx.stroke();
+    vctx.restore();
+
+    // Current dot
+    const last = sim.history[sim.history.length - 1];
+    vctx.fillStyle = '#fff';
+    vctx.beginPath(); vctx.arc(tx(last.t), ty(last.v), 4.5, 0, Math.PI * 2); vctx.fill();
+  }
+}
+
+function drawAll() {
+  drawSim();
+  drawVT();
+}
+
+// ================= CONTROL PANEL =================
+function renderPanel() {
+  const { L, vb, v0, mu, theta } = params;
+  const { s, c, tan } = getSinCos();
+  const scratchLen = sim.scratchMax - sim.scratchMin;
+
+  let extraPresets = '';
+  let formulaHTML = '';
+  let warnHTML = '';
+
+  if (mode === 'horiz_zero') {
+    stageTitle.textContent = '① 水平传送带：轻放初速度为 0（短带 vs 长带）';
+    const a = mu * g;
+    const xAcc = (vb * vb) / (2 * a);
+    extraPresets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({L:10,vb:4,v0:0,mu:0.2})">长带（先加速后匀速）</button>
+        <button class="btn-pill" onclick="setP({L:3,vb:4,v0:0,mu:0.2})">短带（一直加速冲出）</button>
+      </div>`;
+    formulaHTML = `
+      <strong>📌 水平轻放 2 步判生死：</strong><br>
+      ① 算加速距离：x加 = v²/(2μg) = <strong>${xAcc.toFixed(1)} m</strong><br>
+      ② 和带长 L = ${L} m 对比：<strong>${L > xAcc ? 'L > x加 → 先加速，共速后摩擦力变 0 匀速！' : 'L ≤ x加 → 没共速就冲出，全程匀加速！'}</strong>`;
+  } else if (mode === 'horiz_v0') {
+    stageTitle.textContent = '② 水平传送带：有初速度 v₀（减速 / 反向滑入）';
+    extraPresets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({L:12,vb:4,v0:8,mu:0.2})">v₀ > v带（先减速后匀速）</button>
+        <button class="btn-pill" onclick="setP({L:12,vb:4,v0:-4,mu:0.2})">反向滑入（先减速到0再折返）</button>
+      </div>`;
+    formulaHTML = `
+      <strong>📌 摩擦力方向唯一口诀：</strong><br>
+      不看对地速度，只看<strong>“滑块相对传送带往哪滑”</strong>！<br>
+      • v₀ > v带：滑块比带快 → 摩擦力向左（减速）<br>
+      • 反向滑入：滑块向左滑 → 摩擦力始终向右（先减到 0 再向右加速）！`;
+  } else if (mode === 'incline_down') {
+    stageTitle.textContent = '③ 倾斜向下传送带：共速瞬间的“灵魂突变”！';
+    const hold = mu >= tan - 1e-4;
+    extraPresets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({L:12,vb:4,v0:0,mu:0.5,theta:37})">μ=0.5 < tan37°(0.75) 反向突变！</button>
+        <button class="btn-pill" onclick="setP({L:12,vb:4,v0:0,mu:0.8,theta:37})">μ=0.8 > tan37°(0.75) 共速匀速</button>
+      </div>`;
+    formulaHTML = `
+      <strong>⚡ 共速前（滑块比带慢）：</strong><br>
+      摩擦力<strong>向下推</strong>！a₁ = g sinθ + μg cosθ = <strong>${(g*s + mu*g*c).toFixed(1)} m/s²</strong><br>
+      <strong>⚡ 共速瞬间判据（μ vs tanθ）：</strong><br>
+      当前 μ = ${mu.toFixed(2)}，tan${theta}° = ${tan.toFixed(2)} ⇒ <strong>${hold ? 'μ ≥ tanθ（拉得住！变静摩擦匀速）' : 'μ < tanθ（拉不住！摩擦力反向向上！）'}</strong>`;
+    warnHTML = hold ? '' : `<div class="warn-box">🔥 <strong>经典高频考点</strong>：共速后摩擦力瞬间反向向上，加速度从 a₁=${(g*s+mu*g*c).toFixed(1)} 突变为 a₂ = g sinθ − μg cosθ = <strong>${(g*s-mu*g*c).toFixed(1)} m/s²</strong>，看下方 v-t 图斜率明显变缓！</div>`;
+  } else {
+    stageTitle.textContent = '④ 倾斜向上传送带：把货物从底端运到顶端';
+    const canUp = mu > tan + 1e-4;
+    extraPresets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({L:10,vb:4,v0:0,mu:1.0,theta:37})">μ=1.0 > tan37°（顺利运上去）</button>
+        <button class="btn-pill" onclick="setP({L:10,vb:4,v0:0,mu:0.5,theta:37})">μ=0.5 < tan37°（打滑往下掉！）</button>
+      </div>`;
+    formulaHTML = `
+      <strong>📌 向上运货前提：必须 μ > tanθ！</strong><br>
+      当前 μ = ${mu.toFixed(2)}，tan${theta}° = ${tan.toFixed(2)} ⇒ <strong>${canUp ? '能运上去！a = μg cosθ − g sinθ = ' + (mu*g*c - g*s).toFixed(1) + ' m/s²' : '摩擦力太小，根本运不上去，向下滑落！'}</strong>`;
+  }
+
+  panel.innerHTML = `
+    <div class="card">
+      <h3>🎛️ 一键预设 & 参数滑块</h3>
+      ${extraPresets}
+      <div class="ctrl-row" style="margin-top:10px">
+        <div class="ctrl-label"><span>传送带速度 v带</span><span class="ctrl-val">${vb.toFixed(1)} m/s</span></div>
+        <input type="range" min="2" max="8" step="0.5" value="${vb}" oninput="params.vb=+this.value;resetSim()">
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>动摩擦因数 μ</span><span class="ctrl-val">${mu.toFixed(2)}</span></div>
+        <input type="range" min="0.1" max="1.2" step="0.05" value="${mu}" oninput="params.mu=+this.value;resetSim()">
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>传送带长度 L</span><span class="ctrl-val">${L} m</span></div>
+        <input type="range" min="3" max="16" step="1" value="${L}" oninput="params.L=+this.value;resetSim()">
+      </div>
+      ${mode === 'horiz_v0' ? `
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>滑块初速度 v₀</span><span class="ctrl-val">${v0.toFixed(1)} m/s</span></div>
+        <input type="range" min="-6" max="10" step="1" value="${v0}" oninput="params.v0=+this.value;resetSim()">
+      </div>` : ''}
+      ${(mode === 'incline_down' || mode === 'incline_up') ? `
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>斜面倾角 θ</span><span class="ctrl-val">${theta}° (tanθ=${tan.toFixed(2)})</span></div>
+        <div class="btn-group">
+          <button class="btn-pill ${theta===30?'active':''}" onclick="params.theta=30;resetSim()">30°</button>
+          <button class="btn-pill ${theta===37?'active':''}" onclick="params.theta=37;resetSim()">37°(最常考)</button>
+        </div>
+      </div>` : ''}
+    </div>
+
+    <div class="card">
+      <h3>📊 实时动力学监控</h3>
+      <div class="metric-grid">
+        <div class="metric"><div class="m-label">滑块速度 v</div><div class="m-val" style="color:var(--green)">${sim.v.toFixed(2)} m/s</div></div>
+        <div class="metric"><div class="m-label">当前加速度 a</div><div class="m-val" style="color:var(--blue)">${sim.a.toFixed(2)} m/s²</div></div>
+        <div class="metric"><div class="m-label">滑块位移 x</div><div class="m-val">${sim.x.toFixed(2)} m</div></div>
+        <div class="metric"><div class="m-label">划痕长度 Δx</div><div class="m-val" style="color:var(--amber)">${scratchLen.toFixed(2)} m</div></div>
+      </div>
+    </div>
+
+    <div class="formula-box">${formulaHTML}</div>
+    ${warnHTML}
+  `;
+}
+
+function setP(obj) {
+  Object.assign(params, obj);
+  resetSim();
+}
+
+document.querySelectorAll('#tabNav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabNav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    if (mode === 'horiz_zero') setP({ L: 10, vb: 4, v0: 0, mu: 0.2 });
+    else if (mode === 'horiz_v0') setP({ L: 12, vb: 4, v0: 8, mu: 0.2 });
+    else if (mode === 'incline_down') setP({ L: 12, vb: 4, v0: 0, mu: 0.5, theta: 37 });
+    else if (mode === 'incline_up') setP({ L: 10, vb: 4, v0: 0, mu: 1.0, theta: 37 });
+  });
+});
+
+resetSim();
+resize();
+</script>
+</body>
+</html>
