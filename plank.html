@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高一物理网课互动动画：板块模型（木块与木板）</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #263349;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --red: #f87171;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: #0b1120;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .brand span.badge {
+    background: linear-gradient(135deg, #d97706, #ea580c);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: normal;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav.tabs button, nav.tabs a {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.8px;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); border-color: #475569; }
+  nav.tabs button.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+  }
+  nav.tabs a.nav-link { background: #334155; color: #e2e8f0; }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    min-height: 0;
+  }
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 18px 14px;
+    gap: 10px;
+    background: radial-gradient(circle at center, #162033 0%, #0f172a 100%);
+  }
+  .stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stage-title { font-size: 16.5px; font-weight: bold; color: #f1f5f9; }
+  .status-pill {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    color: var(--green);
+  }
+  .status-pill.slip {
+    background: rgba(248, 113, 113, 0.22);
+    border-color: #f87171;
+    color: #fecaca;
+  }
+  .status-pill.rest {
+    background: rgba(148, 163, 184, 0.2);
+    border-color: #94a3b8;
+    color: #e2e8f0;
+  }
+  .canvases {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 58% 42%;
+    gap: 10px;
+    min-height: 0;
+  }
+  .canvas-card {
+    position: relative;
+    background: #0b1222;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .playbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .playbar button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .playbar button.sec { background: #334155; color: #e2e8f0; }
+  .playbar button.warn { background: #d97706; }
+  .playbar button.active-tog { background: #059669; }
+  aside.controls {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 15px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card h3 { font-size: 13.5px; color: var(--blue); margin-bottom: 8px; }
+  .ctrl-row { margin-bottom: 9px; }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: #e2e8f0;
+  }
+  .ctrl-val { font-weight: bold; color: var(--amber); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    width: 100%;
+    height: 28px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+    touch-action: pan-x;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .btn-pill {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12.2px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-pill:hover { background: #334155; color: #fff; }
+  .btn-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: bold; }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .metric {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .metric .m-label { font-size: 11.5px; color: var(--muted); }
+  .metric .m-val { font-size: 16px; font-weight: bold; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .formula-box {
+    background: #0f172a;
+    border-left: 3px solid var(--green);
+    padding: 9px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #e2e8f0;
+  }
+  .warn-box {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 56vh 1fr; }
+    aside.controls { border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    🧱 高一物理网课互动动画
+    <span class="badge">第 3 课 · 板块模型（木块与木板）</span>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button class="active" data-mode="pull_top">① 光滑·拉木块</button>
+    <button data-mode="pull_bot">② 光滑·拉木板</button>
+    <button data-mode="rough">③ 粗糙地面拉动</button>
+    <button data-mode="v0_slide">④ 初速度冲上木板</button>
+    <a class="nav-link" href="./index.html">第1课</a>
+    <a class="nav-link" href="./conveyor.html">第2课</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage-wrap">
+    <div class="stage-top">
+      <div class="stage-title" id="stageTitle">① 光滑地面：拉上面木块 m（拖动拉力 F 观察临界打滑！）</div>
+      <div class="status-pill" id="statusPill">准备就绪 · 点击播放</div>
+    </div>
+
+    <div class="canvases">
+      <div class="canvas-card"><canvas id="simCanvas"></canvas></div>
+      <div class="canvas-card"><canvas id="vtCanvas"></canvas></div>
+    </div>
+
+    <div class="playbar">
+      <button id="btnPlay" onclick="togglePlay()">▶ 开始播放</button>
+      <button class="sec" onclick="resetSim()">↺ 重置</button>
+      <button class="active-tog" id="btnForce" onclick="toggleForces()">👁 成对摩擦力箭头：开</button>
+      <button class="warn" id="btnPauseSync" onclick="togglePauseSync()">⏸ 共速自动暂停：开</button>
+      <button class="sec" id="btnSlow" onclick="toggleSlow()">🐢 慢动作(0.4x)：关</button>
+    </div>
+  </section>
+
+  <aside class="controls" id="controlPanel"></aside>
+</main>
+
+<script>
+const simCanvas = document.getElementById('simCanvas');
+const sctx = simCanvas.getContext('2d');
+const vtCanvas = document.getElementById('vtCanvas');
+const vctx = vtCanvas.getContext('2d');
+const panel = document.getElementById('controlPanel');
+const stageTitle = document.getElementById('stageTitle');
+const statusPill = document.getElementById('statusPill');
+
+const g = 10;
+let mode = 'pull_top'; // 'pull_top', 'pull_bot', 'rough', 'v0_slide'
+let running = false;
+let showForces = true;
+let pauseOnSync = true;
+let slowMo = false;
+let lastTs = 0;
+
+const P = {
+  m: 2,          // top block mass (kg)
+  M: 4,          // bottom plank mass (kg)
+  mu1: 0.4,      // friction between block & plank
+  mu2: 0.0,      // friction between plank & ground
+  F: 10,         // applied force (N)
+  L: 4.0,        // plank length (m)
+  v0: 6.0,       // initial block speed for v0_slide
+  roughTarget: 'bot' // 'top' or 'bot' in rough mode
+};
+
+let sim = {};
+
+function analyzeRegime() {
+  const { m, M, mu1, mu2, F, v0, roughTarget } = P;
+  const f1max = mu1 * m * g;
+  const f2max = mu2 * (m + M) * g;
+  const pullTarget = (mode === 'pull_top') ? 'top'
+                   : (mode === 'pull_bot') ? 'bot'
+                   : (mode === 'rough' ? roughTarget : 'none');
+
+  if (mode === 'v0_slide') {
+    const a1 = -mu1 * g; // block decelerates
+    const a2 = f1max > f2max ? (f1max - f2max) / M : 0; // plank accelerates if f1max > f2max
+    const tSync = v0 / (Math.abs(a1) + a2);
+    const vSync = a2 * tSync;
+    const Lmin = 0.5 * v0 * tSync;
+    return {
+      pullTarget: 'none', f1max, f2max,
+      stateText: a2 > 0 ? '滑块减速 + 木板加速 → 趋向共速' : '木板静止，滑块独自减速',
+      stateKind: 'slip',
+      am: a1, aM: a2, f1: f1max, f2: Math.min(f1max, f2max),
+      Fcrit: 0, tSync, vSync, Lmin, slipping: true
+    };
+  }
+
+  if (pullTarget === 'top') {
+    // Pulling top block m with F to the right
+    // Case A: Plank can't even move because f1max <= f2max!
+    if (f1max <= f2max + 1e-6) {
+      if (F <= f1max + 1e-6) {
+        return {
+          pullTarget, f1max, f2max, Fcrit: f1max,
+          stateText: '整体静止（F ≤ f₁max，拉不动）', stateKind: 'rest',
+          am: 0, aM: 0, f1: F, f2: F, slipping: false, plankLocked: true
+        };
+      } else {
+        return {
+          pullTarget, f1max, f2max, Fcrit: f1max,
+          stateText: '⚠️ 木板死锁不动！仅上面木块打滑加速', stateKind: 'slip',
+          am: (F - f1max) / m, aM: 0, f1: f1max, f2: f1max, slipping: true, plankLocked: true
+        };
+      }
+    }
+    // Normal case: f1max > f2max (including smooth ground mu2=0)
+    const aMax = (f1max - f2max) / M; // passive object is plank M!
+    const Fcrit = f2max + (m + M) * aMax;
+    if (F <= f2max + 1e-6) {
+      return {
+        pullTarget, f1max, f2max, Fcrit, aMax,
+        stateText: '整体静止（没克服地面最大静摩擦）', stateKind: 'rest',
+        am: 0, aM: 0, f1: F, f2: F, slipping: false
+      };
+    } else if (F <= Fcrit + 1e-6) {
+      const a = (F - f2max) / (m + M);
+      const f1 = M * a + f2max;
+      return {
+        pullTarget, f1max, f2max, Fcrit, aMax,
+        stateText: `✅ 不打滑！一起稳稳加速（F ≤ F临=${Fcrit.toFixed(1)}N）`, stateKind: 'sync',
+        am: a, aM: a, f1, f2: f2max, slipping: false
+      };
+    } else {
+      const am = (F - f1max) / m;
+      const aM = (f1max - f2max) / M;
+      return {
+        pullTarget, f1max, f2max, Fcrit, aMax,
+        stateText: `⚡ 打滑分家！上面木块甩开木板（F > F临=${Fcrit.toFixed(1)}N）`, stateKind: 'slip',
+        am, aM, f1: f1max, f2: f2max, slipping: true
+      };
+    }
+  } else {
+    // Pulling bottom plank M with F to the right
+    // Passive object is top block m! Its max acceleration is aMax = mu1 * g!
+    const aMax = mu1 * g;
+    const Fcrit = f2max + (m + M) * aMax;
+    if (F <= f2max + 1e-6) {
+      return {
+        pullTarget, f1max, f2max, Fcrit, aMax,
+        stateText: '整体静止（没克服地面最大静摩擦）', stateKind: 'rest',
+        am: 0, aM: 0, f1: 0, f2: F, slipping: false
+      };
+    } else if (F <= Fcrit + 1e-6) {
+      const a = (F - f2max) / (m + M);
+      const f1 = m * a;
+      return {
+        pullTarget, f1max, f2max, Fcrit, aMax,
+        stateText: `✅ 不打滑！一起稳稳加速（F ≤ F临=${Fcrit.toFixed(1)}N）`, stateKind: 'sync',
+        am: a, aM: a, f1, f2: f2max, slipping: false
+      };
+    } else {
+      const am = f1max / m;
+      const aM = (F - f1max - f2max) / M;
+      return {
+        pullTarget, f1max, f2max, Fcrit, aMax,
+        stateText: `⚡ 猛抽桌布！下面木板把木块甩在后面（F > F临=${Fcrit.toFixed(1)}N）`, stateKind: 'slip',
+        am, aM, f1: f1max, f2: f2max, slipping: true
+      };
+    }
+  }
+}
+
+function resetSim() {
+  running = false;
+  document.getElementById('btnPlay').textContent = '▶ 开始播放';
+  const reg = analyzeRegime();
+  // Initial block position relative to plank left edge:
+  // pull_top or v0_slide -> block starts at left end of plank (xRel = 0.25m)
+  // pull_bot -> block starts near right end of plank (xRel = L - 0.25m) so it slides off left edge!
+  const startRel = (reg.pullTarget === 'bot') ? (P.L - 0.35) : 0.35;
+  sim = {
+    t: 0,
+    xM: 0,
+    xm: startRel,
+    startRel,
+    vM: 0,
+    vm: mode === 'v0_slide' ? P.v0 : 0,
+    am: reg.am,
+    aM: reg.aM,
+    f1: reg.f1,
+    f2: reg.f2,
+    synced: false,
+    fellOff: false,
+    finished: false,
+    history: [{ t: 0, vm: mode === 'v0_slide' ? P.v0 : 0, vM: 0 }]
+  };
+  updatePill(reg.stateText, reg.stateKind);
+  renderPanel();
+  drawAll();
+}
+
+function updatePill(text, kind) {
+  statusPill.textContent = text;
+  statusPill.className = 'status-pill' + (kind === 'slip' ? ' slip' : (kind === 'rest' ? ' rest' : ''));
+}
+
+function togglePlay() {
+  if (sim.finished) resetSim();
+  running = !running;
+  document.getElementById('btnPlay').textContent = running ? '⏸ 暂停' : '▶ 继续播放';
+  if (running) {
+    lastTs = performance.now();
+    requestAnimationFrame(loop);
+  }
+}
+
+function toggleForces() {
+  showForces = !showForces;
+  const b = document.getElementById('btnForce');
+  b.textContent = `👁 成对摩擦力箭头：${showForces ? '开' : '关'}`;
+  b.className = showForces ? 'active-tog' : 'sec';
+  drawAll();
+}
+
+function togglePauseSync() {
+  pauseOnSync = !pauseOnSync;
+  const b = document.getElementById('btnPauseSync');
+  b.textContent = `⏸ 共速自动暂停：${pauseOnSync ? '开' : '关'}`;
+  b.className = pauseOnSync ? 'warn' : 'sec';
+}
+
+function toggleSlow() {
+  slowMo = !slowMo;
+  const b = document.getElementById('btnSlow');
+  b.textContent = `🐢 慢动作(0.4x)：${slowMo ? '开' : '关'}`;
+  b.className = slowMo ? 'active-tog' : 'sec';
+}
+
+function loop(ts) {
+  if (!running) return;
+  const rawDt = Math.min(0.04, (ts - lastTs) / 1000);
+  lastTs = ts;
+  const dt = rawDt * (slowMo ? 0.4 : 1.0);
+  const reg = analyzeRegime();
+
+  const sub = 6;
+  const h = dt / sub;
+  for (let i = 0; i < sub; i++) {
+    if (mode === 'v0_slide') {
+      if (!sim.synced) {
+        const nextVm = sim.vm + reg.am * h;
+        const nextVM = sim.vM + reg.aM * h;
+        if (nextVm <= nextVM) {
+          // Reached common speed!
+          const vCommon = Math.max(0, nextVM);
+          sim.vm = vCommon; sim.vM = vCommon;
+          sim.synced = true;
+          sim.am = P.mu2 > 0 ? -P.mu2 * g : 0;
+          sim.aM = sim.am;
+          sim.f1 = 0;
+          sim.history.push({ t: sim.t, vm: sim.vm, vM: sim.vM });
+          if (pauseOnSync) {
+            running = false;
+            document.getElementById('btnPlay').textContent = '▶ 继续观察共速匀速';
+            updatePill(`⚡ 达到共速 v共 = ${vCommon.toFixed(2)} m/s！内部摩擦力瞬间清零！`, 'sync');
+            renderPanel(); drawAll();
+            return;
+          }
+        } else {
+          sim.xm += (sim.vm + nextVm) * 0.5 * h;
+          sim.xM += (sim.vM + nextVM) * 0.5 * h;
+          sim.vm = nextVm; sim.vM = nextVM;
+        }
+      } else {
+        // After sync
+        const aC = P.mu2 > 0 && sim.vm > 0.01 ? -P.mu2 * g : 0;
+        const nv = Math.max(0, sim.vm + aC * h);
+        sim.xm += (sim.vm + nv) * 0.5 * h;
+        sim.xM += (sim.vM + nv) * 0.5 * h;
+        sim.vm = nv; sim.vM = nv;
+        sim.am = aC; sim.aM = aC;
+        if (nv <= 0 && P.mu2 > 0) { sim.finished = true; running = false; break; }
+      }
+    } else {
+      sim.xm += sim.vm * h + 0.5 * reg.am * h * h;
+      sim.xM += sim.vM * h + 0.5 * reg.aM * h * h;
+      sim.vm += reg.am * h;
+      sim.vM += reg.aM * h;
+      sim.am = reg.am; sim.aM = reg.aM;
+    }
+
+    sim.t += h;
+    const rel = sim.xm - sim.xM;
+    if (rel > P.L || rel < 0) {
+      sim.fellOff = true;
+      sim.finished = true;
+      running = false;
+      document.getElementById('btnPlay').textContent = '↺ 重新播放';
+      updatePill(`💥 滑块从木板边缘滑落！（用时 t = ${sim.t.toFixed(2)} s）`, 'slip');
+      break;
+    }
+    if (sim.t >= 5.5 || sim.xM > 18 || sim.xm > 22) {
+      sim.finished = true;
+      running = false;
+      document.getElementById('btnPlay').textContent = '↺ 重新播放';
+      break;
+    }
+  }
+
+  sim.history.push({ t: sim.t, vm: sim.vm, vM: sim.vM });
+  renderPanel();
+  drawAll();
+  if (running) requestAnimationFrame(loop);
+}
+
+// ================= DRAWING =================
+function resize() {
+  for (const c of [simCanvas, vtCanvas]) {
+    const r = c.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    c.width = r.width * dpr;
+    c.height = r.height * dpr;
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  drawAll();
+}
+window.addEventListener('resize', resize);
+
+function drawArrow(c, x1, y1, x2, y2, color, width = 3.5) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L = Math.hypot(dx, dy);
+  if (L < 3) return;
+  const ang = Math.atan2(dy, dx);
+  const head = Math.min(12, L * 0.42);
+  c.save();
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = width; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - head * 0.7 * Math.cos(ang), y2 - head * 0.7 * Math.sin(ang)); c.stroke();
+  c.beginPath();
+  c.moveTo(x2, y2);
+  c.lineTo(x2 - head * mathCos(ang - 0.45), y2 - head * mathSin(ang - 0.45));
+  c.lineTo(x2 - head * mathCos(ang + 0.45), y2 - head * mathSin(ang + 0.45));
+  c.closePath(); c.fill();
+  c.restore();
+}
+const mathCos = Math.cos, mathSin = Math.sin;
+
+function drawText(c, txt, x, y, color = '#f8fafc', size = 13, align = 'center', bold = true) {
+  c.save();
+  c.fillStyle = color;
+  c.font = `${bold ? 'bold ' : ''}${size}px "Microsoft YaHei", sans-serif`;
+  c.textAlign = align;
+  c.textBaseline = 'middle';
+  c.fillText(txt, x, y);
+  c.restore();
+}
+
+function drawSim() {
+  const rect = simCanvas.getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  sctx.clearRect(0, 0, w, h);
+
+  const groundY = h * 0.75;
+  const pxPerM = Math.min(72, Math.max(42, w / 12));
+  // Camera smoothly follows the plank so it stays nicely in view
+  const camX = Math.max(0, sim.xM - 2.0);
+  const originX = 75;
+  const toX = xm => originX + (xm - camX) * pxPerM;
+
+  // Ground line & ruler ticks
+  sctx.save();
+  sctx.strokeStyle = P.mu2 > 0 ? '#d97706' : '#64748b';
+  sctx.lineWidth = 3;
+  sctx.beginPath(); sctx.moveTo(0, groundY); sctx.lineTo(w, groundY); sctx.stroke();
+  const firstTick = Math.floor(camX) - 1;
+  for (let mTick = firstTick; mTick < camX + 20; mTick++) {
+    const gx = toX(mTick);
+    if (gx < 0 || gx > w) continue;
+    sctx.strokeStyle = '#475569'; sctx.lineWidth = 1.5;
+    sctx.beginPath(); sctx.moveTo(gx, groundY); sctx.lineTo(gx, groundY + 10); sctx.stroke();
+    drawText(sctx, `${mTick}m`, gx, groundY + 22, '#64748b', 11, 'center', false);
+  }
+  drawText(sctx, P.mu2 > 0 ? `粗糙地面（μ₂ = ${P.mu2.toFixed(2)}）` : '光滑水平地面（μ₂ = 0）', w - 18, groundY + 24, P.mu2 > 0 ? '#fbbf24' : '#94a3b8', 12, 'right');
+  sctx.restore();
+
+  // Plank M
+  const plankH = 26;
+  const pxL = toX(sim.xM);
+  const plankW = P.L * pxPerM;
+  const plankY = groundY - plankH;
+  sctx.fillStyle = '#92400e';
+  sctx.strokeStyle = '#fbbf24';
+  sctx.lineWidth = 2.2;
+  sctx.beginPath(); sctx.roundRect(pxL, plankY, plankW, plankH, 4); sctx.fill(); sctx.stroke();
+  drawText(sctx, `长木板 M = ${P.M} kg（长 L = ${P.L.toFixed(1)} m）`, pxL + plankW / 2, plankY + plankH / 2, '#fef3c7', 12.5);
+
+  // Scratch streak on plank surface
+  const relNow = sim.xm - sim.xM;
+  const sA = toX(sim.xM + Math.min(sim.startRel, relNow));
+  const sB = toX(sim.xM + Math.max(sim.startRel, relNow));
+  if (sB - sA > 2) {
+    sctx.strokeStyle = '#fde047';
+    sctx.lineWidth = 4.5;
+    sctx.beginPath(); sctx.moveTo(Math.max(pxL, sA), plankY); sctx.lineTo(Math.min(pxL + plankW, sB), plankY); sctx.stroke();
+  }
+
+  // Block m
+  const bw = 48, bh = 36;
+  const bx = toX(sim.xm);
+  const by = plankY - bh + (sim.fellOff ? 18 : 0);
+  sctx.fillStyle = '#1d4ed8';
+  sctx.strokeStyle = '#e2e8f0';
+  sctx.lineWidth = 2.2;
+  sctx.beginPath(); sctx.roundRect(bx - bw / 2, by, bw, bh, 5); sctx.fill(); sctx.stroke();
+  drawText(sctx, `m=${P.m}kg`, bx, by + bh / 2, '#fff', 12);
+
+  // External applied force F arrow
+  const reg = analyzeRegime();
+  if (reg.pullTarget === 'top') {
+    const fLen = Math.min(110, 35 + P.F * 2.4);
+    drawArrow(sctx, bx + bw / 2, by + bh / 2, bx + bw / 2 + fLen, by + bh / 2, '#f87171', 4.2);
+    drawText(sctx, `拉力 F = ${P.F} N`, bx + bw / 2 + fLen * 0.55, by + bh / 2 - 16, '#f87171', 13);
+  } else if (reg.pullTarget === 'bot') {
+    const fLen = Math.min(115, 35 + P.F * 2.0);
+    drawArrow(sctx, pxL + plankW, plankY + plankH / 2, pxL + plankW + fLen, plankY + plankH / 2, '#f87171', 4.2);
+    drawText(sctx, `拉力 F = ${P.F} N`, pxL + plankW + fLen * 0.55, plankY - 12, '#f87171', 13);
+  }
+
+  // Paired Newton's 3rd Law friction arrows!
+  if (showForces && sim.f1 > 0.05) {
+    const fl = Math.min(72, 26 + sim.f1 * 3.2);
+    // Direction of friction on top block m:
+    // pull_top or v0_slide -> block tends right relative to plank -> f1 on m is LEFT, f1' on M is RIGHT!
+    // pull_bot -> plank moves right -> f1 on m is RIGHT, f1' on M is LEFT!
+    const dirOnM = (reg.pullTarget === 'bot') ? +1 : -1;
+    // Arrow on top block m (green/amber)
+    drawArrow(sctx, bx, plankY - 4, bx + dirOnM * fl, plankY - 4, '#34d399', 3.4);
+    drawText(sctx, `f₁=${sim.f1.toFixed(1)}N`, bx + dirOnM * (fl + 26), plankY - 14, '#34d399', 11.5);
+    // Reaction arrow on bottom plank M (purple)
+    drawArrow(sctx, bx, plankY + 6, bx - dirOnM * fl, plankY + 6, '#a78bfa', 3.4);
+    drawText(sctx, `f₁'=${sim.f1.toFixed(1)}N`, bx - dirOnM * (fl + 26), plankY + 18, '#a78bfa', 11.5);
+  }
+
+  // Ground friction on plank if mu2 > 0 and f2 > 0
+  if (showForces && P.mu2 > 0 && reg.f2 > 0.05) {
+    const fl2 = Math.min(70, 25 + reg.f2 * 2.5);
+    drawArrow(sctx, pxL + 20, groundY - 3, pxL + 20 - fl2, groundY - 3, '#fbbf24', 3.2);
+    drawText(sctx, `f地=${reg.f2.toFixed(1)}N`, pxL - fl2 * 0.4, groundY - 16, '#fbbf24', 11.5);
+  }
+
+  // Top HUD
+  const relSlip = Math.abs(relNow - sim.startRel);
+  drawText(sctx, `t = ${sim.t.toFixed(2)} s   |   木块 a_m = ${sim.am.toFixed(2)} m/s²   |   木板 a_M = ${sim.aM.toFixed(2)} m/s²   |   相对滑动 Δx = ${relSlip.toFixed(2)} m`, 16, 20, '#e2e8f0', 13, 'left');
+}
+
+function drawVT() {
+  const rect = vtCanvas.getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  vctx.clearRect(0, 0, w, h);
+
+  const padL = 50, padR = 24, padT = 26, padB = 28;
+  const gw = w - padL - padR, gh = h - padT - padB;
+  const tMax = Math.max(3, Math.ceil(sim.t + 0.8));
+  const vMax = Math.max(8, Math.ceil(Math.max(sim.vm, sim.vM, P.v0) + 2));
+
+  const tx = t => padL + (t / tMax) * gw;
+  const ty = v => padT + ((vMax - v) / vMax) * gh;
+
+  drawArrow(vctx, padL, padT + gh, padL, padT - 10, '#94a3b8', 1.8);
+  drawArrow(vctx, padL, padT + gh, padL + gw + 10, padT + gh, '#94a3b8', 1.8);
+  drawText(vctx, 'v (m/s)', padL - 6, padT - 10, '#cbd5e1', 11.5, 'right');
+  drawText(vctx, 't (s)', padL + gw + 4, padT + gh + 14, '#cbd5e1', 11.5, 'right');
+  drawText(vctx, '实时双线 v-t 图（蓝=木块 m，橙=木板 M，阴影面积 = 相对位移 Δx！）', padL + gw * 0.5, 13, '#fbbf24', 12);
+
+  if (sim.history.length > 1) {
+    // Shaded relative displacement area
+    vctx.save();
+    vctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+    vctx.beginPath();
+    sim.history.forEach((pt, idx) => {
+      if (idx === 0) vctx.moveTo(tx(pt.t), ty(pt.vm));
+      else vctx.lineTo(tx(pt.t), ty(pt.vm));
+    });
+    for (let i = sim.history.length - 1; i >= 0; i--) {
+      vctx.lineTo(tx(sim.history[i].t), ty(sim.history[i].vM));
+    }
+    vctx.closePath(); vctx.fill();
+    vctx.restore();
+
+    // v_m curve (blue)
+    vctx.strokeStyle = '#38bdf8'; vctx.lineWidth = 3;
+    vctx.beginPath();
+    sim.history.forEach((pt, idx) => idx === 0 ? vctx.moveTo(tx(pt.t), ty(pt.vm)) : vctx.lineTo(tx(pt.t), ty(pt.vm)));
+    vctx.stroke();
+
+    // v_M curve (amber)
+    vctx.strokeStyle = '#fbbf24'; vctx.lineWidth = 3;
+    vctx.beginPath();
+    sim.history.forEach((pt, idx) => idx === 0 ? vctx.moveTo(tx(pt.t), ty(pt.vM)) : vctx.lineTo(tx(pt.t), ty(pt.vM)));
+    vctx.stroke();
+
+    const last = sim.history[sim.history.length - 1];
+    drawText(vctx, `v_m=${last.vm.toFixed(1)}`, tx(last.t) + 28, ty(last.vm) - 8, '#38bdf8', 11.5);
+    drawText(vctx, `v_M=${last.vM.toFixed(1)}`, tx(last.t) + 28, ty(last.vM) + 10, '#fbbf24', 11.5);
+  }
+}
+
+function drawAll() {
+  drawSim();
+  drawVT();
+}
+
+function renderPanel() {
+  const reg = analyzeRegime();
+  let presets = '', formula = '', extraCtrl = '';
+
+  if (mode === 'pull_top') {
+    stageTitle.textContent = '① 光滑地面·拉上面木块 m（被动者是下面木板 M！）';
+    presets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0,F:6,L:4})">F=6N（不打滑共加速）</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0,F:12,L:4})">F=12N（刚好临界！）</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0,F:16,L:4})">F=16N（打滑分家！）</button>
+      </div>`;
+    formula = `
+      <strong>🔑 3 步求临界力（拉上面木块）：</strong><br>
+      ① 找被动者：<strong>下面木板 M</strong>（全靠 f₁max = ${reg.f1max.toFixed(1)}N 带动）<br>
+      ② 极限加速度：a_max = μ₁mg / M = <strong>${reg.aMax.toFixed(2)} m/s²</strong><br>
+      ③ 整体法：F临 = (M+m)·a_max = <strong>${reg.Fcrit.toFixed(1)} N</strong>`;
+  } else if (mode === 'pull_bot') {
+    stageTitle.textContent = '② 光滑地面·拉下面木板 M（被动者是上面木块 m！）';
+    presets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0,F:18,L:4})">F=18N（稳稳一起走）</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0,F:24,L:4})">F=24N（刚好临界！）</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0,F:36,L:4})">F=36N（猛抽桌布！）</button>
+      </div>`;
+    formula = `
+      <strong>🔑 3 步求临界力（拉下面木板）：</strong><br>
+      ① 找被动者：<strong>上面木块 m</strong>（全靠 f₁max = ${reg.f1max.toFixed(1)}N 带动）<br>
+      ② 极限加速度：a_max = μ₁g = <strong>${reg.aMax.toFixed(2)} m/s²</strong><br>
+      ③ 整体法：F临 = (M+m)·μ₁g = <strong>${reg.Fcrit.toFixed(1)} N</strong><br>
+      <em>发现没？同样一套木块木板，拉下面临界力是 ${reg.Fcrit.toFixed(0)}N，比拉上面大一倍！</em>`;
+  } else if (mode === 'rough') {
+    stageTitle.textContent = '③ 粗糙地面：先过“地面关”，再过“打滑关”！';
+    extraCtrl = `
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>拉力作用在谁身上？</span></div>
+        <div class="btn-group">
+          <button class="btn-pill ${P.roughTarget==='bot'?'active':''}" onclick="P.roughTarget='bot';resetSim()">拉下面木板 M</button>
+          <button class="btn-pill ${P.roughTarget==='top'?'active':''}" onclick="P.roughTarget='top';resetSim()">拉上面木块 m</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>地面动摩擦因数 μ₂</span><span class="ctrl-val">${P.mu2.toFixed(2)} (f地max=${reg.f2max.toFixed(1)}N)</span></div>
+        <input type="range" min="0.05" max="0.4" step="0.05" value="${P.mu2}" oninput="P.mu2=+this.value;resetSim()">
+      </div>`;
+    presets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0.1,F:18,roughTarget:'bot'})">拉木板 F=18N(共加速)</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0.1,F:36,roughTarget:'bot'})">拉木板 F=36N(打滑)</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.4,mu2:0.2,F:12,roughTarget:'top'})">拉木块(木板死锁!)</button>
+      </div>`;
+    formula = `
+      <strong>🚧 粗糙地面两道关：</strong><br>
+      ① 地面关：f地max = μ₂(M+m)g = <strong>${reg.f2max.toFixed(1)} N</strong><br>
+      ② 打滑关：${reg.plankLocked ? 'f₁max ≤ f地max，木板死锁不动！' : `F临 = f地max + (M+m)a_max = <strong>${reg.Fcrit.toFixed(1)} N</strong>`}`;
+  } else {
+    stageTitle.textContent = '④ 无外力：滑块以初速度 v₀ 冲上静止长木板（呼应传送带！）';
+    extraCtrl = `
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>滑块初速度 v₀</span><span class="ctrl-val">${P.v0.toFixed(1)} m/s</span></div>
+        <input type="range" min="2" max="10" step="1" value="${P.v0}" oninput="P.v0=+this.value;resetSim()">
+      </div>`;
+    presets = `
+      <div class="btn-group">
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.3,mu2:0,v0:6,L:5})">板够长(L=5m, 共速不掉)</button>
+        <button class="btn-pill" onclick="setP({m:2,M:4,mu1:0.3,mu2:0,v0:6,L:2.5})">板太短(L=2.5m, 滑落!)</button>
+      </div>`;
+    formula = `
+      <strong>📐 v-t 三角形秒杀最小板长：</strong><br>
+      • 滑块减速 a₁ = −μ₁g = <strong>${reg.am.toFixed(1)} m/s²</strong>；木板加速 a₂ = <strong>${reg.aM.toFixed(1)} m/s²</strong><br>
+      • 共速时间 t共 = <strong>${reg.tSync.toFixed(2)} s</strong>，v共 = <strong>${reg.vSync.toFixed(2)} m/s</strong><br>
+      • 最小板长 L_min = ½ v₀ t共 = <strong>${reg.Lmin.toFixed(2)} m</strong>`;
+  }
+
+  panel.innerHTML = `
+    <div class="card">
+      <h3>🎛️ 一键预设 & 参数滑块</h3>
+      ${presets}
+      ${mode !== 'v0_slide' ? `
+      <div class="ctrl-row" style="margin-top:9px">
+        <div class="ctrl-label"><span>水平拉力 F</span><span class="ctrl-val">${P.F} N</span></div>
+        <input type="range" min="2" max="44" step="1" value="${P.F}" oninput="P.F=+this.value;resetSim()">
+      </div>` : ''}
+      ${extraCtrl}
+      <div class="ctrl-row" style="margin-top:6px">
+        <div class="ctrl-label"><span>板间动摩擦因数 μ₁</span><span class="ctrl-val">${P.mu1.toFixed(2)} (f₁max=${reg.f1max.toFixed(1)}N)</span></div>
+        <input type="range" min="0.1" max="0.8" step="0.05" value="${P.mu1}" oninput="P.mu1=+this.value;resetSim()">
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>木块 m / 木板 M 质量</span><span class="ctrl-val">${P.m} kg / ${P.M} kg</span></div>
+        <div class="btn-group">
+          <button class="btn-pill ${P.m===2&&P.M===4?'active':''}" onclick="P.m=2;P.M=4;resetSim()">m=2, M=4（经典）</button>
+          <button class="btn-pill ${P.m===1&&P.M===2?'active':''}" onclick="P.m=1;P.M=2;resetSim()">m=1, M=2</button>
+          <button class="btn-pill ${P.m===2&&P.M===2?'active':''}" onclick="P.m=2;P.M=2;resetSim()">等重 2 / 2</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-label"><span>木板长度 L</span><span class="ctrl-val">${P.L.toFixed(1)} m</span></div>
+        <input type="range" min="1.5" max="8" step="0.5" value="${P.L}" oninput="P.L=+this.value;resetSim()">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 实时受力与加速度</h3>
+      <div class="metric-grid">
+        <div class="metric"><div class="m-label">木块加速度 a_m</div><div class="m-val" style="color:var(--blue)">${sim.am.toFixed(2)} m/s²</div></div>
+        <div class="metric"><div class="m-label">木板加速度 a_M</div><div class="m-val" style="color:var(--amber)">${sim.aM.toFixed(2)} m/s²</div></div>
+        <div class="metric"><div class="m-label">板间摩擦力 f₁</div><div class="m-val" style="color:var(--green)">${sim.f1.toFixed(1)} N</div></div>
+        <div class="metric"><div class="m-label">相对位移 Δx</div><div class="m-val" style="color:var(--red)">${Math.abs((sim.xm-sim.xM)-sim.startRel).toFixed(2)} m</div></div>
+      </div>
+    </div>
+
+    <div class="formula-box">${formula}</div>
+  `;
+}
+
+function setP(obj) {
+  Object.assign(P, obj);
+  resetSim();
+}
+
+document.querySelectorAll('#tabNav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabNav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    if (mode === 'pull_top') setP({ m: 2, M: 4, mu1: 0.4, mu2: 0, F: 10, L: 4 });
+    else if (mode === 'pull_bot') setP({ m: 2, M: 4, mu1: 0.4, mu2: 0, F: 30, L: 4 });
+    else if (mode === 'rough') setP({ m: 2, M: 4, mu1: 0.4, mu2: 0.1, F: 18, L: 4, roughTarget: 'bot' });
+    else if (mode === 'v0_slide') setP({ m: 2, M: 4, mu1: 0.3, mu2: 0, v0: 6, L: 5 });
+  });
+});
+
+resetSim();
+resize();
+</script>
+</body>
+</html>
