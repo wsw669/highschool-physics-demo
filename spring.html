@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高一物理网课互动动画：弹簧专题全突破</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #263349;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --red: #f87171;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: #0b1120;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .brand span.badge {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: normal;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav.tabs button, nav.tabs a {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.6px;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { color: var(--text); border-color: #475569; }
+  nav.tabs button.active {
+    background: #7c3aed;
+    color: #fff;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.45);
+  }
+  nav.tabs a.nav-link { background: #334155; color: #e2e8f0; }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 385px;
+    min-height: 0;
+  }
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 18px 14px;
+    gap: 10px;
+    background: radial-gradient(circle at center, #162033 0%, #0f172a 100%);
+  }
+  .stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stage-title { font-size: 16.5px; font-weight: bold; color: #f1f5f9; }
+  .status-pill {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--blue);
+  }
+  .status-pill.alert {
+    background: rgba(248, 113, 113, 0.22);
+    border-color: #f87171;
+    color: #fecaca;
+  }
+  .status-pill.ok {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+  .canvases {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 54% 46%;
+    gap: 10px;
+    min-height: 0;
+  }
+  .canvases.single { grid-template-columns: 1fr; }
+  .canvas-card {
+    position: relative;
+    background: #0b1222;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .playbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .playbar button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .playbar button.danger { background: #dc2626; }
+  .playbar button.sec { background: #334155; color: #e2e8f0; }
+  .playbar button.warn { background: #d97706; }
+  .playbar button.active-tog { background: #059669; }
+  aside.controls {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 15px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .card h3 { font-size: 13.5px; color: var(--blue); margin-bottom: 8px; }
+  .ctrl-row { margin-bottom: 9px; }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: #e2e8f0;
+  }
+  .ctrl-val { font-weight: bold; color: var(--amber); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    width: 100%;
+    height: 28px;
+    accent-color: #a78bfa;
+    cursor: pointer;
+    touch-action: pan-x;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .btn-pill {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12.2px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-pill:hover { background: #334155; color: #fff; }
+  .btn-pill.active { background: #7c3aed; border-color: #a78bfa; color: #fff; font-weight: bold; }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .metric {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .metric .m-label { font-size: 11.5px; color: var(--muted); }
+  .metric .m-val { font-size: 16px; font-weight: bold; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .formula-box {
+    background: #0f172a;
+    border-left: 3px solid var(--green);
+    padding: 9px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.6px;
+    line-height: 1.65;
+    color: #e2e8f0;
+  }
+  .warn-box {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 58vh 1fr; }
+    aside.controls { border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    🌀 高一物理网课互动动画
+    <span class="badge">第 4 课 · 弹簧专题全突破</span>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button class="active" data-mode="hooke">① 胡克定律与串并联</button>
+    <button data-mode="cut">② ✂️ 剪绳瞬时突变</button>
+    <button data-mode="drop">③ 落球压弹簧动态</button>
+    <button data-mode="sep">④ 弹簧临界分离</button>
+    <a class="nav-link" href="./index.html">第1课</a>
+    <a class="nav-link" href="./conveyor.html">第2课</a>
+    <a class="nav-link" href="./plank.html">第3课</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage-wrap">
+    <div class="stage-top">
+      <div class="stage-title" id="stageTitle">① 胡克定律与串并联实验台</div>
+      <div class="status-pill" id="statusPill">拖动滑块实时观察</div>
+    </div>
+
+    <div class="canvases" id="canvasGrid">
+      <div class="canvas-card"><canvas id="leftCanvas"></canvas></div>
+      <div class="canvas-card" id="rightCard"><canvas id="rightCanvas"></canvas></div>
+    </div>
+
+    <div class="playbar" id="playbar"></div>
+  </section>
+
+  <aside class="controls" id="controlPanel"></aside>
+</main>
+
+<script>
+const lCanvas = document.getElementById('leftCanvas');
+const lctx = lCanvas.getContext('2d');
+const rCanvas = document.getElementById('rightCanvas');
+const rctx = rCanvas.getContext('2d');
+const canvasGrid = document.getElementById('canvasGrid');
+const rightCard = document.getElementById('rightCard');
+const panel = document.getElementById('controlPanel');
+const playbar = document.getElementById('playbar');
+const stageTitle = document.getElementById('stageTitle');
+const statusPill = document.getElementById('statusPill');
+
+const g = 10;
+let mode = 'hooke'; // 'hooke', 'cut', 'drop', 'sep'
+let animId = null;
+let lastTs = 0;
+
+// State per mode
+const S = {
+  hooke: { cfg: 'single', m: 2, k1: 200, k2: 200, l0: 12 }, // l0 in cm
+  cut: { scene: 'rope_spring', mA: 1, mB: 2, isCut: false, cutTarget: 'top' },
+  // scene: 'rope_spring' (上绳下弹簧), 'spring_rope' (上弹簧下绳), 'angle_rope' (水平弹簧+斜绳)
+  drop: {
+    m: 1, k: 200, H: 0.4, // H above spring top (m)
+    running: false, slow: false, autoPause: true,
+    t: 0, y: -0.4, v: 0, a: 10, // y=0 is spring top natural length; +y downward
+    hitContact: false, hitEq: false, hitBot: false,
+    hist: [] // [{t, y, v, a}]
+  },
+  sep: {
+    mA: 2, mB: 2, k: 200, F: 30, // upward force on A
+    running: false, slow: false, autoPause: true,
+    t: 0, x: 0.2, vA: 0, vB: 0, yA: 0, yB: 0, // x = spring compression (m), initial (mA+mB)g/k
+    separated: false, sepX: 0, sepT: 0, sepA: 0,
+    hist: [] // [{t, N, Fsp, aA, aB}]
+  }
+};
+
+function resize() {
+  for (const c of [lCanvas, rCanvas]) {
+    const r = c.parentElement.getBoundingClientRect();
+    if (r.width === 0) continue;
+    const dpr = window.devicePixelRatio || 1;
+    c.width = r.width * dpr;
+    c.height = r.height * dpr;
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  drawAll();
+}
+window.addEventListener('resize', resize);
+
+// Drawing primitives
+function drawArrow(c, x1, y1, x2, y2, color, w = 3.2) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 3) return;
+  const ang = Math.atan2(dy, dx), head = Math.min(12, L * 0.42);
+  c.save();
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = w; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - head*0.7*Math.cos(ang), y2 - head*0.7*Math.sin(ang)); c.stroke();
+  c.beginPath();
+  c.moveTo(x2, y2);
+  c.lineTo(x2 - head*Math.cos(ang - 0.45), y2 - head*Math.sin(ang - 0.45));
+  c.lineTo(x2 - head*Math.cos(ang + 0.45), y2 - head*Math.sin(ang + 0.45));
+  c.closePath(); c.fill();
+  c.restore();
+}
+
+function drawText(c, txt, x, y, color = '#f8fafc', size = 13, align = 'center', bold = true) {
+  c.save();
+  c.fillStyle = color;
+  c.font = `${bold ? 'bold ' : ''}${size}px "Microsoft YaHei", sans-serif`;
+  c.textAlign = align; c.textBaseline = 'middle';
+  c.fillText(txt, x, y);
+  c.restore();
+}
+
+function drawCoil(c, x1, y1, x2, y2, coils = 10, amp = 11, color = '#38bdf8', lw = 2.6) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 8) return;
+  const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const pad = Math.min(14, L * 0.14);
+  c.save();
+  c.strokeStyle = color; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.lineTo(x1 + ux * pad, y1 + uy * pad);
+  const body = L - 2 * pad;
+  const steps = coils * 2;
+  for (let i = 1; i <= steps; i++) {
+    const t = pad + (body * i) / (steps + 1);
+    const side = (i % 2 === 1) ? amp : -amp;
+    c.lineTo(x1 + ux * t + nx * side, y1 + uy * t + ny * side);
+  }
+  c.lineTo(x2 - ux * pad, y2 - uy * pad);
+  c.lineTo(x2, y2);
+  c.stroke();
+  c.restore();
+}
+
+function drawSupport(c, x1, x2, y, top = true) {
+  c.save();
+  c.strokeStyle = '#94a3b8'; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke();
+  c.lineWidth = 1.2;
+  const dy = top ? -10 : 10;
+  for (let x = x1 + 6; x < x2; x += 14) {
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + 7, y + dy); c.stroke();
+  }
+  c.restore();
+}
+
+function setPill(txt, cls = '') {
+  statusPill.textContent = txt;
+  statusPill.className = 'status-pill' + (cls ? ' ' + cls : '');
+}
+
+// ==================== MODE 1: HOOKE + SERIES/PARALLEL ====================
+function getHookeEff() {
+  const { cfg, k1, k2, m, l0 } = S.hooke;
+  const keff = cfg === 'single' ? k1 : (cfg === 'parallel' ? (k1 + k2) : (k1 * k2) / (k1 + k2));
+  const F = m * g;
+  const xM = F / keff; // meters
+  const xCm = xM * 100;
+  const l0Tot = cfg === 'series' ? l0 * 2 : l0;
+  return { keff, F, xCm, l0Tot, lTot: l0Tot + xCm };
+}
+
+function drawHooke() {
+  const lw = lCanvas.getBoundingClientRect().width, lh = lCanvas.getBoundingClientRect().height;
+  lctx.clearRect(0, 0, lw, lh);
+  const { cfg, m, k1, k2, l0 } = S.hooke;
+  const { keff, F, xCm, l0Tot, lTot } = getHookeEff();
+
+  const ceilY = 36, cx = lw * 0.52;
+  drawSupport(lctx, cx - 90, cx + 90, ceilY, true);
+
+  const pxPerCm = Math.min(7.5, (lh - 150) / 48);
+  const yNat = ceilY + l0Tot * pxPerCm;
+  const yEnd = Math.min(lh - 85, ceilY + lTot * pxPerCm);
+
+  // Ruler on left
+  const rx = 44;
+  lctx.strokeStyle = '#64748b'; lctx.lineWidth = 2;
+  lctx.beginPath(); lctx.moveTo(rx, ceilY); lctx.lineTo(rx, lh - 35); lctx.stroke();
+  for (let cm = 0; cm <= 45; cm += 5) {
+    const ry = ceilY + cm * pxPerCm;
+    if (ry > lh - 35) break;
+    lctx.beginPath(); lctx.moveTo(rx - 8, ry); lctx.lineTo(rx + 6, ry); lctx.stroke();
+    drawText(lctx, `${cm}`, rx - 20, ry, '#94a3b8', 11, 'center', false);
+  }
+  drawText(lctx, 'cm', rx - 20, ceilY - 14, '#94a3b8', 11, 'center', false);
+
+  // Dashed natural length line
+  lctx.save();
+  lctx.strokeStyle = '#fbbf24'; lctx.lineWidth = 1.6; lctx.setLineDash([5, 4]);
+  lctx.beginPath(); lctx.moveTo(rx + 6, yNat); lctx.lineTo(lw - 24, yNat); lctx.stroke();
+  lctx.restore();
+  drawText(lctx, `原长 l₀ = ${l0Tot} cm`, lw - 24, yNat - 12, '#fbbf24', 12, 'right');
+
+  // Draw spring(s)
+  if (cfg === 'single') {
+    drawCoil(lctx, cx, ceilY, cx, yEnd, 11, 13, '#38bdf8', 3);
+  } else if (cfg === 'parallel') {
+    drawCoil(lctx, cx - 28, ceilY, cx - 28, yEnd, 10, 10, '#38bdf8', 2.8);
+    drawCoil(lctx, cx + 28, ceilY, cx + 28, yEnd, 10, 10, '#a78bfa', 2.8);
+    lctx.strokeStyle = '#cbd5e1'; lctx.lineWidth = 4;
+    lctx.beginPath(); lctx.moveTo(cx - 38, yEnd); lctx.lineTo(cx + 38, yEnd); lctx.stroke();
+  } else {
+    // Series: split extension proportional to 1/k1 and 1/k2
+    const x1Cm = (F / k1) * 100;
+    const yMid = ceilY + (l0 + x1Cm) * pxPerCm;
+    drawCoil(lctx, cx, ceilY, cx, yMid, 8, 12, '#38bdf8', 2.8);
+    drawCoil(lctx, cx, yMid, cx, yEnd, 8, 12, '#a78bfa', 2.8);
+    lctx.fillStyle = '#fbbf24';
+    lctx.beginPath(); lctx.arc(cx, yMid, 4.5, 0, Math.PI * 2); lctx.fill();
+  }
+
+  // Extension bracket
+  if (xCm > 0.2) {
+    const bx = cx + 68;
+    drawArrow(lctx, bx, yNat, bx, yEnd, '#34d399', 2.5);
+    drawText(lctx, `伸长 x = ${xCm.toFixed(1)} cm`, bx + 10, (yNat + yEnd) / 2, '#34d399', 12.5, 'left');
+  }
+
+  // Hanging weight
+  if (m > 0) {
+    lctx.fillStyle = '#1d4ed8'; lctx.strokeStyle = '#e2e8f0'; lctx.lineWidth = 2.2;
+    lctx.beginPath(); lctx.roundRect(cx - 30, yEnd, 60, 44, 6); lctx.fill(); lctx.stroke();
+    drawText(lctx, `${m} kg`, cx, yEnd + 16, '#fff', 13);
+    drawText(lctx, `G=${F}N`, cx, yEnd + 33, '#bfdbfe', 11.5);
+  } else {
+    drawText(lctx, '空载（原长状态）', cx, yEnd + 22, '#94a3b8', 12.5);
+  }
+
+  // Right canvas: F-l graph!
+  const rw = rCanvas.getBoundingClientRect().width, rh = rCanvas.getBoundingClientRect().height;
+  rctx.clearRect(0, 0, rw, rh);
+  const padL = 54, padR = 26, padT = 38, padB = 42;
+  const gw = rw - padL - padR, gh = rh - padT - padB;
+  const lMax = 50, fMax = 70;
+  const lx = v => padL + (v / lMax) * gw;
+  const fy = v => padT + gh - (v / fMax) * gh;
+
+  drawArrow(rctx, padL, padT + gh, padL, padT - 12, '#94a3b8', 2);
+  drawArrow(rctx, padL, padT + gh, padL + gw + 10, padT + gh, '#94a3b8', 2);
+  drawText(rctx, '弹力 F (N)', padL - 6, padT - 14, '#cbd5e1', 12, 'right');
+  drawText(rctx, '总长 l (cm)', padL + gw, padT + gh + 24, '#cbd5e1', 12, 'right');
+  drawText(rctx, '实时 F - l 图像（横截距 = 原长 l₀，斜率 = 劲度系数 k！）', padL + gw * 0.5, 16, '#fbbf24', 12.5);
+
+  // Plot line starting at (l0Tot, 0) with slope keff (N/m = keff/100 N/cm)
+  const lEndLine = Math.min(lMax, l0Tot + (fMax / keff) * 100);
+  const fEndLine = ((lEndLine - l0Tot) / 100) * keff;
+  rctx.strokeStyle = '#38bdf8'; rctx.lineWidth = 3.2;
+  rctx.beginPath(); rctx.moveTo(lx(l0Tot), fy(0)); rctx.lineTo(lx(lEndLine), fy(fEndLine)); rctx.stroke();
+
+  // Intercept marker
+  rctx.fillStyle = '#fbbf24';
+  rctx.beginPath(); rctx.arc(lx(l0Tot), fy(0), 5.5, 0, Math.PI * 2); rctx.fill();
+  drawText(rctx, `l₀=${l0Tot}`, lx(l0Tot), padT + gh + 16, '#fbbf24', 12);
+
+  // Current point
+  if (lTot <= lMax && F <= fMax) {
+    rctx.save();
+    rctx.strokeStyle = 'rgba(52,211,153,0.6)'; rctx.setLineDash([4, 4]); rctx.lineWidth = 1.6;
+    rctx.beginPath();
+    rctx.moveTo(lx(lTot), fy(0)); rctx.lineTo(lx(lTot), fy(F)); rctx.lineTo(padL, fy(F));
+    rctx.stroke(); rctx.restore();
+    rctx.fillStyle = '#34d399';
+    rctx.beginPath(); rctx.arc(lx(lTot), fy(F), 6, 0, Math.PI * 2); rctx.fill();
+    drawText(rctx, `(${lTot.toFixed(1)}cm, ${F}N)`, lx(lTot) + 8, fy(F) - 14, '#34d399', 12, 'left');
+  }
+
+  drawText(rctx, `斜率 k_总 = ΔF / Δl = ${keff.toFixed(0)} N/m`, padL + gw * 0.56, padT + 26, '#a78bfa', 13.5);
+}
+
+// ==================== MODE 2: INSTANTANEOUS CUT LAB ====================
+function getCutPhysics() {
+  const { scene, mA, mB, isCut } = S.cut;
+  if (scene === 'rope_spring') {
+    // Top rope holds A, bottom spring holds B
+    const T_before = (mA + mB) * g;
+    const Fsp_before = mB * g;
+    const aA = isCut ? ((mA + mB) * g) / mA : 0; // downward
+    const aB = 0; // unchanged!
+    return {
+      title: '上绳 + 下弹簧：剪断上方细绳！',
+      before: `剪断前：上绳 T = ${(mA+mB)*g} N，下弹簧 F弹 = ${mB*g} N`,
+      after: `剪断瞬间：上绳 T 瞬间→ 0！下弹簧来不及形变，F弹 仍 = ${mB*g} N！`,
+      aAText: isCut ? `${aA.toFixed(2)} m/s²（竖直向下！）` : '0（静止）',
+      aBText: isCut ? '0 m/s²（仍静止！）' : '0（静止）',
+      T_before, Fsp_before, aA, aB
+    };
+  } else if (scene === 'spring_rope') {
+    // Top spring holds A, bottom rope holds B; cut bottom rope!
+    const Fsp_before = (mA + mB) * g;
+    const T_before = mB * g;
+    const aA = isCut ? (mB * g) / mA : 0; // upward!
+    const aB = isCut ? g : 0; // downward!
+    return {
+      title: '上弹簧 + 下绳：剪断中间细绳！',
+      before: `剪断前：上弹簧 F弹 = ${(mA+mB)*g} N，下绳 T = ${mB*g} N`,
+      after: `剪断瞬间：下绳 T 瞬间→ 0！上弹簧来不及缩回，F弹 仍 = ${(mA+mB)*g} N！`,
+      aAText: isCut ? `${aA.toFixed(2)} m/s²（竖直向上！）` : '0（静止）',
+      aBText: isCut ? `${g.toFixed(1)} m/s²（竖直向下！）` : '0（静止）',
+      T_before, Fsp_before, aA, aB
+    };
+  } else {
+    // Ball mA held by horizontal spring (left) & slanted 37° rope (upper-right)
+    // tan37 = 0.75, sin37 = 0.6, cos37 = 0.8
+    const G = mA * g;
+    const T_before = G / 0.8; // vertical comp = G -> T cos37 = G
+    const Fsp_before = G * 0.75; // T sin37 = G tan37
+    const cutRope = (S.cut.cutTarget === 'rope');
+    // If cut slanted rope: Fsp stays G*tan37, gravity G -> Fnet = sqrt(G^2 + Fsp^2) = T_before = G/cos37 = 1.25G, a = 12.5 m/s² along opposite of rope!
+    // If cut horizontal spring: rope tension mutates instantly to G*cos37! Tangential net force = G*sin37 -> a = g*sin37 = 6 m/s²!
+    const aVal = isCut ? (cutRope ? g / 0.8 : g * 0.6) : 0;
+    return {
+      title: cutRope ? '水平弹簧 + 37°斜绳：剪断斜绳！' : '水平弹簧 + 37°斜绳：剪断水平弹簧！',
+      before: `剪断前：斜绳 T = ${T_before.toFixed(1)} N，水平弹簧 F弹 = ${Fsp_before.toFixed(1)} N`,
+      after: cutRope
+        ? `剪断斜绳瞬间：弹簧弹力不变（${Fsp_before.toFixed(1)} N），合力与原绳拉力等大反向！`
+        : `剪断水平弹簧瞬间：弹簧力归 0，斜绳拉力瞬间突变为 G cos37° = ${(G*0.8).toFixed(1)} N！`,
+      aAText: isCut ? (cutRope ? `${aVal.toFixed(1)} m/s²（左下方，沿原绳反向）` : `${aVal.toFixed(1)} m/s²（沿圆弧切线斜向右下方）`) : '0（静止）',
+      aBText: '单球模型',
+      T_before, Fsp_before, aA: aVal, aB: 0
+    };
+  }
+}
+
+function drawCut() {
+  const w = lCanvas.getBoundingClientRect().width, h = lCanvas.getBoundingClientRect().height;
+  lctx.clearRect(0, 0, w, h);
+  const { scene, mA, mB, isCut, cutTarget } = S.cut;
+  const info = getCutPhysics();
+
+  if (scene === 'rope_spring' || scene === 'spring_rope') {
+    const cx = w * 0.45, ceilY = 38;
+    drawSupport(lctx, cx - 80, cx + 80, ceilY, true);
+    const yA = h * 0.38, yB = h * 0.72;
+
+    if (scene === 'rope_spring') {
+      // Top rope
+      if (!isCut) {
+        lctx.strokeStyle = '#fbbf24'; lctx.lineWidth = 3.2;
+        lctx.beginPath(); lctx.moveTo(cx, ceilY); lctx.lineTo(cx, yA - 24); lctx.stroke();
+        drawText(lctx, '轻绳（可突变）', cx + 18, (ceilY + yA - 24)/2, '#fbbf24', 13, 'left');
+      } else {
+        lctx.strokeStyle = '#ef4444'; lctx.lineWidth = 2.5; lctx.setLineDash([4,4]);
+        lctx.beginPath(); lctx.moveTo(cx, ceilY); lctx.lineTo(cx, ceilY + 26); lctx.stroke();
+        lctx.setLineDash([]);
+        drawText(lctx, '✂️ 绳已断！T = 0', cx + 22, ceilY + 34, '#f87171', 14, 'left');
+      }
+      // Bottom spring (NEVER mutates!)
+      drawCoil(lctx, cx, yA + 24, cx, yB - 24, 9, 13, '#38bdf8', 3);
+      drawText(lctx, isCut ? '弹簧来不及变！F弹不变！' : '轻弹簧（不可突变）', cx + 22, (yA + yB)/2, '#38bdf8', 13, 'left');
+
+      // Forces on A & B
+      drawArrow(lctx, cx - 26, yA, cx - 26, yA + 44, '#94a3b8', 3);
+      drawText(lctx, `mA g=${mA*g}N`, cx - 36, yA + 34, '#cbd5e1', 12, 'right');
+      drawArrow(lctx, cx + 26, yA, cx + 26, yA + 46, '#38bdf8', 3.4);
+      drawText(lctx, `F弹=${mB*g}N`, cx + 36, yA + 36, '#38bdf8', 12, 'left');
+      if (!isCut) {
+        drawArrow(lctx, cx - 26, yA, cx - 26, yA - 56, '#fbbf24', 3.4);
+        drawText(lctx, `T=${(mA+mB)*g}N`, cx - 36, yA - 42, '#fbbf24', 12, 'right');
+      } else {
+        drawArrow(lctx, cx - 100, yA - 18, cx - 100, yA + 42, '#f87171', 4.5);
+        drawText(lctx, `aA = ${info.aA.toFixed(1)} m/s² ↓`, cx - 108, yA + 12, '#f87171', 14, 'right');
+      }
+
+      // Forces on B (always balanced at instant!)
+      drawArrow(lctx, cx - 26, yB, cx - 26, yB - 46, '#38bdf8', 3.4);
+      drawText(lctx, `F弹=${mB*g}N`, cx - 36, yB - 34, '#38bdf8', 12, 'right');
+      drawArrow(lctx, cx - 26, yB, cx - 26, yB + 46, '#94a3b8', 3.4);
+      drawText(lctx, `mB g=${mB*g}N`, cx - 36, yB + 34, '#cbd5e1', 12, 'right');
+      if (isCut) {
+        drawText(lctx, 'B 合力=0 ⇒ aB = 0！', cx + 44, yB, '#34d399', 14, 'left');
+      }
+    } else {
+      // Top spring (NEVER mutates!)
+      drawCoil(lctx, cx, ceilY, cx, yA - 24, 9, 13, '#38bdf8', 3);
+      drawText(lctx, isCut ? '上弹簧来不及缩！F弹不变！' : '轻弹簧（不可突变）', cx + 22, (ceilY + yA - 24)/2, '#38bdf8', 13, 'left');
+      // Bottom rope
+      if (!isCut) {
+        lctx.strokeStyle = '#fbbf24'; lctx.lineWidth = 3.2;
+        lctx.beginPath(); lctx.moveTo(cx, yA + 24); lctx.lineTo(cx, yB - 24); lctx.stroke();
+        drawText(lctx, '轻绳（可突变）', cx + 18, (yA + yB)/2, '#fbbf24', 13, 'left');
+      } else {
+        drawText(lctx, '✂️ 中间绳已断！T = 0', cx + 22, (yA + yB)/2, '#f87171', 14, 'left');
+      }
+      // Forces on A
+      drawArrow(lctx, cx - 26, yA, cx - 26, yA - 56, '#38bdf8', 3.5);
+      drawText(lctx, `F弹=${(mA+mB)*g}N`, cx - 36, yA - 42, '#38bdf8', 12, 'right');
+      drawArrow(lctx, cx - 26, yA, cx - 26, yA + 38, '#94a3b8', 3);
+      drawText(lctx, `mA g=${mA*g}N`, cx - 36, yA + 28, '#cbd5e1', 12, 'right');
+      if (!isCut) {
+        drawArrow(lctx, cx + 26, yA, cx + 26, yA + 44, '#fbbf24', 3.4);
+        drawText(lctx, `T=${mB*g}N`, cx + 36, yA + 32, '#fbbf24', 12, 'left');
+      } else {
+        drawArrow(lctx, cx - 105, yA + 24, cx - 105, yA - 36, '#34d399', 4.5);
+        drawText(lctx, `aA = ${info.aA.toFixed(1)} m/s² ↑`, cx - 114, yA - 6, '#34d399', 14, 'right');
+      }
+      // Forces on B
+      drawArrow(lctx, cx - 26, yB, cx - 26, yB + 46, '#94a3b8', 3.4);
+      drawText(lctx, `mB g=${mB*g}N`, cx - 36, yB + 32, '#cbd5e1', 12, 'right');
+      if (!isCut) {
+        drawArrow(lctx, cx - 26, yB, cx - 26, yB - 46, '#fbbf24', 3.4);
+        drawText(lctx, `T=${mB*g}N`, cx - 36, yB - 32, '#fbbf24', 12, 'right');
+      } else {
+        drawArrow(lctx, cx + 48, yB - 18, cx + 48, yB + 36, '#f87171', 4.5);
+        drawText(lctx, `自由落体 aB = g = 10 ↓`, cx + 60, yB + 8, '#f87171', 14, 'left');
+      }
+    }
+
+    // Draw balls A & B
+    for (const [cy, nm, mass, col] of [[yA, 'A', mA, '#2563eb'], [yB, 'B', mB, '#7c3aed']]) {
+      lctx.fillStyle = col; lctx.strokeStyle = '#e2e8f0'; lctx.lineWidth = 2.5;
+      lctx.beginPath(); lctx.arc(cx, cy, 24, 0, Math.PI * 2); lctx.fill(); lctx.stroke();
+      drawText(lctx, `${nm}(${mass}kg)`, cx, cy, '#fff', 12.5);
+    }
+  } else {
+    // Scene C: Horizontal spring (left wall) + 37° slanted rope (ceiling)
+    const wallX = w * 0.16, ceilY = 42;
+    const bx = w * 0.48, by = h * 0.60;
+    // Left wall & top ceiling
+    lctx.strokeStyle = '#94a3b8'; lctx.lineWidth = 3;
+    lctx.beginPath(); lctx.moveTo(wallX, ceilY); lctx.lineTo(wallX, h - 40); lctx.stroke();
+    drawSupport(lctx, wallX, w * 0.85, ceilY, true);
+
+    const anchorX = bx + (by - ceilY) * 0.75; // 37 deg to vertical!
+    const cutRope = (cutTarget === 'rope');
+
+    // Horizontal spring
+    if (!(isCut && !cutRope)) {
+      drawCoil(lctx, wallX, by, bx - 22, by, 10, 11, '#38bdf8', 3);
+      drawText(lctx, `水平弹簧 F弹=${info.Fsp_before.toFixed(1)}N`, (wallX + bx)/2, by - 24, '#38bdf8', 13);
+    } else {
+      drawText(lctx, '✂️ 弹簧已剪断！F弹=0', (wallX + bx)/2, by - 16, '#f87171', 13.5);
+    }
+
+    // Slanted rope
+    if (!(isCut && cutRope)) {
+      lctx.strokeStyle = '#fbbf24'; lctx.lineWidth = 3.2;
+      lctx.beginPath(); lctx.moveTo(bx, by); lctx.lineTo(anchorX, ceilY); lctx.stroke();
+      const tShow = (isCut && !cutRope) ? (mA * g * 0.8) : info.T_before;
+      drawText(lctx, `37°斜绳 T=${tShow.toFixed(1)}N`, (bx + anchorX)/2 + 58, (by + ceilY)/2, '#fbbf24', 13);
+    } else {
+      drawText(lctx, '✂️ 斜绳已断！T=0', (bx + anchorX)/2 + 45, (by + ceilY)/2, '#f87171', 14);
+    }
+
+    // Vertical dashed reference
+    lctx.save(); lctx.strokeStyle = '#64748b'; lctx.setLineDash([4,4]); lctx.lineWidth = 1.5;
+    lctx.beginPath(); lctx.moveTo(bx, ceilY); lctx.lineTo(bx, by + 90); lctx.stroke(); lctx.restore();
+    drawText(lctx, '37°', bx + 20, by - 58, '#cbd5e1', 12);
+
+    // Gravity arrow
+    drawArrow(lctx, bx, by, bx, by + 76, '#94a3b8', 3.4);
+    drawText(lctx, `G=${mA*g}N`, bx - 36, by + 62, '#cbd5e1', 12.5);
+
+    // Resultant acceleration arrow if cut!
+    if (isCut) {
+      if (cutRope) {
+        // Opposite to rope: (-0.6, +0.8)
+        drawArrow(lctx, bx, by, bx - 60, by + 80, '#f87171', 4.5);
+        drawText(lctx, `a = g/cos37° = 12.5 m/s²`, bx - 102, by + 96, '#f87171', 13.5);
+      } else {
+        // Tangent to circular arc: perpendicular to rope (+0.8, +0.6)
+        drawArrow(lctx, bx, by, bx + 78, by + 58, '#34d399', 4.5);
+        drawText(lctx, `沿切线摆下 a = g sin37° = 6 m/s²`, bx + 115, by + 74, '#34d399', 13.5);
+      }
+    }
+
+    // Ball
+    lctx.fillStyle = '#2563eb'; lctx.strokeStyle = '#e2e8f0'; lctx.lineWidth = 2.5;
+    lctx.beginPath(); lctx.arc(bx, by, 22, 0, Math.PI * 2); lctx.fill(); lctx.stroke();
+    drawText(lctx, `${mA}kg`, bx, by, '#fff', 12.5);
+  }
+}
+
+// ==================== MODE 3: FALLING BALL ON SPRING ====================
+function resetDrop() {
+  const d = S.drop;
+  d.running = false;
+  d.t = 0; d.y = -d.H; d.v = 0; d.a = g;
+  d.hitContact = false; d.hitEq = false; d.hitBot = false;
+  d.hist = [{ t: 0, y: d.y, v: 0, a: g }];
+  setPill('准备下落 · 点击播放观察“为什么碰弹簧后还要加速”', '');
+  renderPlaybar(); renderPanel(); drawAll();
+}
+
+function stepDrop(dt) {
+  const d = S.drop;
+  const sub = 10, h = dt / sub;
+  const xEq = (d.m * g) / d.k;
+  for (let i = 0; i < sub; i++) {
+    const prevY = d.y, prevV = d.v;
+    const fSp = d.y > 0 ? d.k * d.y : 0;
+    d.a = (d.m * g - fSp) / d.m;
+    d.v += d.a * h;
+    d.y += d.v * h;
+    d.t += h;
+
+    if (d.autoPause && !d.hitContact && prevY < 0 && d.y >= 0) {
+      d.hitContact = true; d.y = 0; d.running = false;
+      setPill('📍 刚接触原长！此时 F弹=0 < mg，向下加速度仍=g，继续加速！', '');
+      d.hist.push({ t: d.t, y: d.y, v: d.v, a: g });
+      renderPlaybar(); renderPanel(); drawAll(); return;
+    }
+    if (d.autoPause && !d.hitEq && prevY < xEq && d.y >= xEq) {
+      d.hitEq = true; d.y = xEq; d.a = 0; d.running = false;
+      setPill(`⚡ 速度最大点！kx = mg（压缩 ${(xEq*100).toFixed(1)}cm），a=0，v_max=${d.v.toFixed(2)} m/s！`, 'ok');
+      d.hist.push({ t: d.t, y: d.y, v: d.v, a: 0 });
+      renderPlaybar(); renderPanel(); drawAll(); return;
+    }
+    if (d.autoPause && !d.hitBot && d.y > xEq && prevV > 0 && d.v <= 0) {
+      d.hitBot = true; d.v = 0; d.running = false;
+      const fMax = d.k * d.y;
+      const aMax = (fMax - d.m * g) / d.m;
+      setPill(`🛑 最低点！v=0，弹力最大 F=${fMax.toFixed(1)}N > mg，向上加速度 a=${aMax.toFixed(1)} m/s²！`, 'alert');
+      d.hist.push({ t: d.t, y: d.y, v: 0, a: -aMax });
+      renderPlaybar(); renderPanel(); drawAll(); return;
+    }
+  }
+  d.hist.push({ t: d.t, y: d.y, v: d.v, a: d.a });
+  if (d.t > 3.5) { d.running = false; renderPlaybar(); }
+}
+
+function drawDrop() {
+  const lw = lCanvas.getBoundingClientRect().width, lh = lCanvas.getBoundingClientRect().height;
+  lctx.clearRect(0, 0, lw, lh);
+  const d = S.drop;
+  const xEq = (d.m * g) / d.k;
+  const cx = lw * 0.48;
+  const groundY = lh - 36;
+  const natTopY = lh * 0.45;
+  const pxPerM = (groundY - natTopY) / 0.55; // 0.55 m natural spring visual height
+
+  drawSupport(lctx, cx - 80, cx + 80, groundY, false);
+
+  // Reference lines: y=0 (natural) and y=xEq (max speed)
+  const eqY = natTopY + xEq * pxPerM;
+  lctx.save(); lctx.setLineDash([5, 4]); lctx.lineWidth = 1.5;
+  lctx.strokeStyle = '#94a3b8';
+  lctx.beginPath(); lctx.moveTo(24, natTopY); lctx.lineTo(lw - 20, natTopY); lctx.stroke();
+  drawText(lctx, '原长（刚接触）', lw - 22, natTopY - 11, '#94a3b8', 11.5, 'right');
+
+  lctx.strokeStyle = '#34d399';
+  lctx.beginPath(); lctx.moveTo(24, eqY); lctx.lineTo(lw - 20, eqY); lctx.stroke();
+  drawText(lctx, `平衡点 kx=mg（v最大!）`, lw - 22, eqY - 11, '#34d399', 11.5, 'right');
+  lctx.restore();
+
+  const ballY = Math.max(30, natTopY + d.y * pxPerM - 18);
+  const spTop = d.y > 0 ? (ballY + 18) : natTopY;
+
+  // Spring
+  drawCoil(lctx, cx, groundY, cx, spTop, 11, 14, '#38bdf8', 3);
+  lctx.strokeStyle = '#cbd5e1'; lctx.lineWidth = 3.5;
+  lctx.beginPath(); lctx.moveTo(cx - 26, spTop); lctx.lineTo(cx + 26, spTop); lctx.stroke();
+
+  // Ball
+  lctx.fillStyle = '#f59e0b'; lctx.strokeStyle = '#fef3c7'; lctx.lineWidth = 2.4;
+  lctx.beginPath(); lctx.arc(cx, ballY, 18, 0, Math.PI * 2); lctx.fill(); lctx.stroke();
+  drawText(lctx, 'm', cx, ballY, '#78350f', 12.5);
+
+  // Force arrows on ball
+  const fSp = d.y > 0 ? d.k * d.y : 0;
+  const fScale = 2.6;
+  drawArrow(lctx, cx - 26, ballY, cx - 26, ballY + Math.min(80, d.m * g * fScale), '#94a3b8', 3.2);
+  drawText(lctx, `mg=${d.m*g}N`, cx - 34, ballY + 26, '#cbd5e1', 11.5, 'right');
+  if (fSp > 0.2) {
+    drawArrow(lctx, cx + 26, ballY, cx + 26, ballY - Math.min(115, fSp * fScale), '#38bdf8', 3.6);
+    drawText(lctx, `kx=${fSp.toFixed(1)}N`, cx + 34, ballY - 26, '#38bdf8', 11.5, 'left');
+  }
+
+  // Right canvas: live v(t) and a(t) curves!
+  const rw = rCanvas.getBoundingClientRect().width, rh = rCanvas.getBoundingClientRect().height;
+  rctx.clearRect(0, 0, rw, rh);
+  const padL = 48, padR = 20, padT = 32, padB = 28;
+  const gw = rw - padL - padR, gh = rh - padT - padB;
+  const tMax = Math.max(0.8, d.t + 0.15);
+  const tx = t => padL + (t / tMax) * gw;
+
+  // Top half: v(t), bottom half: a(t)
+  const midY = padT + gh * 0.48;
+  drawText(rctx, '绿线 = 向下速度 v(t)　|　红线 = 向下加速度 a(t)', padL + gw * 0.5, 14, '#fbbf24', 12);
+  drawArrow(rctx, padL, midY, padL + gw + 8, midY, '#64748b', 1.6);
+  drawArrow(rctx, padL, padT + gh, padL, padT - 6, '#64748b', 1.6);
+  drawText(rctx, '0', padL - 10, midY, '#94a3b8', 11);
+
+  if (d.hist.length > 1) {
+    const vScale = (gh * 0.44) / 5.5;
+    const aScale = (gh * 0.44) / 35;
+    // v(t)
+    rctx.strokeStyle = '#34d399'; rctx.lineWidth = 3;
+    rctx.beginPath();
+    d.hist.forEach((p, i) => i === 0 ? rctx.moveTo(tx(p.t), midY - p.v * vScale) : rctx.lineTo(tx(p.t), midY - p.v * vScale));
+    rctx.stroke();
+    // a(t)
+    rctx.strokeStyle = '#f87171'; rctx.lineWidth = 2.4;
+    rctx.beginPath();
+    d.hist.forEach((p, i) => i === 0 ? rctx.moveTo(tx(p.t), midY - p.a * aScale) : rctx.lineTo(tx(p.t), midY - p.a * aScale));
+    rctx.stroke();
+
+    const last = d.hist[d.hist.length - 1];
+    drawText(rctx, `v=${last.v.toFixed(2)}`, tx(last.t) - 24, midY - last.v * vScale - 12, '#34d399', 11.5);
+    drawText(rctx, `a=${last.a.toFixed(1)}`, tx(last.t) - 24, midY - last.a * aScale + 14, '#f87171', 11.5);
+  }
+}
+
+// ==================== MODE 4: SPRING CRITICAL SEPARATION ====================
+function resetSep() {
+  const s = S.sep;
+  s.running = false;
+  s.t = 0;
+  s.x = ((s.mA + s.mB) * g) / s.k; // initial static compression
+  s.yA = 0; s.yB = 0; s.vA = 0; s.vB = 0;
+  s.separated = false;
+  // Exact analytical separation point: N=0 & aA=aB
+  // For A: F - mA g = mA a => a_sep = (F - mA g)/mA
+  // For B: k x_sep - mB g = mB a_sep => k x_sep = mB (g + a_sep) = (mB / mA) * F
+  const aSep = (s.F - s.mA * g) / s.mA;
+  const xSep = Math.max(0, (s.mB * (g + aSep)) / s.k);
+  s.sepX = xSep; s.sepA = aSep;
+  const fSp0 = s.k * s.x;
+  const a0 = (s.F + fSp0 - (s.mA + s.mB) * g) / (s.mA + s.mB);
+  const N0 = s.mA * (a0 + g) - s.F;
+  s.hist = [{ t: 0, N: Math.max(0, N0), Fsp: fSp0, aA: a0, aB: a0 }];
+  setPill('准备就绪 · 点击播放观察 A、B 挤压力 N 降到 0 的分离瞬间！', '');
+  renderPlaybar(); renderPanel(); drawAll();
+}
+
+function stepSep(dt) {
+  const s = S.sep;
+  const sub = 10, h = dt / sub;
+  for (let i = 0; i < sub; i++) {
+    const xCur = Math.max(0, ((s.mA + s.mB) * g) / s.k - s.yB);
+    const fSp = s.k * xCur;
+    if (!s.separated) {
+      const a = (s.F + fSp - (s.mA + s.mB) * g) / (s.mA + s.mB);
+      const N = s.mA * (a + g) - s.F; // upward normal force from B onto A
+      if (N <= 0.05) {
+        s.separated = true;
+        s.sepT = s.t;
+        s.hist.push({ t: s.t, N: 0, Fsp: fSp, aA: a, aB: a });
+        if (s.autoPause) {
+          s.running = false;
+          setPill(`⚡ 临界分离瞬间！N = 0，aA = aB = ${s.sepA.toFixed(1)} m/s²，弹簧仍压缩 ${(xCur*100).toFixed(1)} cm！`, 'alert');
+          renderPlaybar(); renderPanel(); drawAll(); return;
+        }
+      }
+      s.vA += a * h; s.vB = s.vA;
+      s.yA += s.vA * h; s.yB = s.yA;
+    } else {
+      const aA = (s.F - s.mA * g) / s.mA;
+      const aB = (fSp - s.mB * g) / s.mB;
+      s.vA += aA * h; s.vB += aB * h;
+      s.yA += s.vA * h; s.yB += s.vB * h;
+    }
+    s.t += h;
+    if (s.yA > 0.45 || s.t > 1.5) { s.running = false; renderPlaybar(); break; }
+  }
+  const xCur = Math.max(0, ((s.mA + s.mB) * g) / s.k - s.yB);
+  const fSp = s.k * xCur;
+  const aA = s.separated ? (s.F - s.mA * g) / s.mA : (s.F + fSp - (s.mA + s.mB) * g) / (s.mA + s.mB);
+  const aB = s.separated ? (fSp - s.mB * g) / s.mB : aA;
+  const N = s.separated ? 0 : Math.max(0, s.mA * (aA + g) - s.F);
+  s.hist.push({ t: s.t, N, Fsp: fSp, aA, aB });
+}
+
+function drawSep() {
+  const lw = lCanvas.getBoundingClientRect().width, lh = lCanvas.getBoundingClientRect().height;
+  lctx.clearRect(0, 0, lw, lh);
+  const s = S.sep;
+  const cx = lw * 0.48, groundY = lh - 36;
+  const pxPerM = 460;
+  const x0 = ((s.mA + s.mB) * g) / s.k;
+  const natTopY = groundY - 190;
+  const yBTop = natTopY + (x0 - s.yB) * pxPerM;
+  const yATop = natTopY + (x0 - s.yA) * pxPerM - 34;
+
+  drawSupport(lctx, cx - 80, cx + 80, groundY, false);
+
+  // Dashed natural length line
+  lctx.save(); lctx.setLineDash([5,4]); lctx.strokeStyle = '#94a3b8'; lctx.lineWidth = 1.4;
+  lctx.beginPath(); lctx.moveTo(22, natTopY); lctx.lineTo(lw - 22, natTopY); lctx.stroke();
+  drawText(lctx, '弹簧原长位置', lw - 24, natTopY - 11, '#94a3b8', 11.5, 'right');
+  lctx.restore();
+
+  // Spring up to B bottom
+  drawCoil(lctx, cx, groundY, cx, yBTop + 34, 10, 14, '#38bdf8', 3);
+
+  // Block B
+  lctx.fillStyle = '#059669'; lctx.strokeStyle = '#e2e8f0'; lctx.lineWidth = 2.2;
+  lctx.beginPath(); lctx.roundRect(cx - 38, yBTop, 76, 34, 5); lctx.fill(); lctx.stroke();
+  drawText(lctx, `B (${s.mB}kg)`, cx, yBTop + 17, '#fff', 12.5);
+
+  // Block A
+  lctx.fillStyle = '#2563eb'; lctx.strokeStyle = '#e2e8f0'; lctx.lineWidth = 2.2;
+  lctx.beginPath(); lctx.roundRect(cx - 38, yATop, 76, 34, 5); lctx.fill(); lctx.stroke();
+  drawText(lctx, `A (${s.mA}kg)`, cx, yATop + 17, '#fff', 12.5);
+
+  // Upward force F on A
+  drawArrow(lctx, cx, yATop, cx, yATop - 52, '#f87171', 4);
+  drawText(lctx, `恒力 F = ${s.F} N`, cx + 48, yATop - 34, '#f87171', 13);
+
+  // Separation gap indicator
+  if (s.separated) {
+    drawText(lctx, '⚡ 已分离（N = 0）', cx + 82, (yATop + 34 + yBTop) / 2, '#fbbf24', 13, 'left');
+  }
+
+  // Right canvas: N(t) & Fsp(t) curves
+  const rw = rCanvas.getBoundingClientRect().width, rh = rCanvas.getBoundingClientRect().height;
+  rctx.clearRect(0, 0, rw, rh);
+  const padL = 48, padR = 20, padT = 32, padB = 30;
+  const gw = rw - padL - padR, gh = rh - padT - padB;
+  const tMax = Math.max(0.5, s.t + 0.1), fMax = Math.max(50, (s.mA + s.mB) * g + 10);
+  const tx = t => padL + (t / tMax) * gw;
+  const fy = f => padT + gh - (f / fMax) * gh;
+
+  drawArrow(rctx, padL, padT + gh, padL, padT - 8, '#64748b', 1.8);
+  drawArrow(rctx, padL, padT + gh, padL + gw + 8, padT + gh, '#64748b', 1.8);
+  drawText(rctx, '红线 = A、B 间弹力 N　|　蓝线 = 弹簧弹力 kx', padL + gw * 0.5, 14, '#fbbf24', 12);
+
+  if (s.hist.length > 1) {
+    rctx.strokeStyle = '#38bdf8'; rctx.lineWidth = 2.8;
+    rctx.beginPath();
+    s.hist.forEach((p, i) => i === 0 ? rctx.moveTo(tx(p.t), fy(p.Fsp)) : rctx.lineTo(tx(p.t), fy(p.Fsp)));
+    rctx.stroke();
+
+    rctx.strokeStyle = '#f87171'; rctx.lineWidth = 3.2;
+    rctx.beginPath();
+    s.hist.forEach((p, i) => i === 0 ? rctx.moveTo(tx(p.t), fy(p.N)) : rctx.lineTo(tx(p.t), fy(p.N)));
+    rctx.stroke();
+
+    const last = s.hist[s.hist.length - 1];
+    drawText(rctx, `F弹=${last.Fsp.toFixed(1)}N`, tx(last.t) - 34, fy(last.Fsp) - 12, '#38bdf8', 11.5);
+    drawText(rctx, `N=${last.N.toFixed(1)}N`, tx(last.t) - 30, fy(last.N) - 12, '#f87171', 11.5);
+  }
+}
+
+// ==================== LOOP & UI ====================
+function loop(ts) {
+  const active = (mode === 'drop' && S.drop.running) || (mode === 'sep' && S.sep.running);
+  if (!active) return;
+  const rawDt = Math.min(0.03, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (mode === 'drop') stepDrop(rawDt * (S.drop.slow ? 0.35 : 1.0));
+  else if (mode === 'sep') stepSep(rawDt * (S.sep.slow ? 0.35 : 1.0));
+  renderPanel(); drawAll();
+  if ((mode === 'drop' && S.drop.running) || (mode === 'sep' && S.sep.running)) {
+    animId = requestAnimationFrame(loop);
+  }
+}
+
+function drawAll() {
+  if (mode === 'hooke') drawHooke();
+  else if (mode === 'cut') drawCut();
+  else if (mode === 'drop') drawDrop();
+  else if (mode === 'sep') drawSep();
+}
+
+function renderPlaybar() {
+  if (mode === 'hooke') {
+    playbar.innerHTML = `<div style="color:var(--muted);font-size:13px">💡 提示：直接拖动右侧滑块改变挂重与串并联方式，右侧实时联动 F-l 图像！</div>`;
+  } else if (mode === 'cut') {
+    playbar.innerHTML = `
+      <button class="danger" onclick="S.cut.isCut=true;setPill('⚡ 已剪断！观察轻绳瞬间归 0 vs 弹簧弹力不变！','alert');renderPlaybar();renderPanel();drawAll()">✂️ 点击剪断！</button>
+      <button class="sec" onclick="S.cut.isCut=false;setPill('恢复静止平衡状态','');renderPlaybar();renderPanel();drawAll()">↺ 恢复原状</button>`;
+  } else if (mode === 'drop') {
+    const d = S.drop;
+    playbar.innerHTML = `
+      <button onclick="dToggle('drop')">${d.running ? '⏸ 暂停' : '▶ 开始/继续下落'}</button>
+      <button class="sec" onclick="resetDrop()">↺ 重置</button>
+      <button class="${d.autoPause?'warn':'sec'}" onclick="S.drop.autoPause=!S.drop.autoPause;renderPlaybar()">⏸ 关键点自动暂停：${d.autoPause?'开':'关'}</button>
+      <button class="${d.slow?'active-tog':'sec'}" onclick="S.drop.slow=!S.drop.slow;renderPlaybar()">🐢 慢动作：${d.slow?'开':'关'}</button>`;
+  } else {
+    const s = S.sep;
+    playbar.innerHTML = `
+      <button onclick="dToggle('sep')">${s.running ? '⏸ 暂停' : '▶ 开始/继续上拉'}</button>
+      <button class="sec" onclick="resetSep()">↺ 重置</button>
+      <button class="${s.autoPause?'warn':'sec'}" onclick="S.sep.autoPause=!S.sep.autoPause;renderPlaybar()">⏸ 分离瞬间自动暂停：${s.autoPause?'开':'关'}</button>
+      <button class="${s.slow?'active-tog':'sec'}" onclick="S.sep.slow=!S.sep.slow;renderPlaybar()">🐢 慢动作：${s.slow?'开':'关'}</button>`;
+  }
+}
+
+function dToggle(which) {
+  const obj = S[which];
+  obj.running = !obj.running;
+  renderPlaybar();
+  if (obj.running) { lastTs = performance.now(); animId = requestAnimationFrame(loop); }
+}
+
+function renderPanel() {
+  if (mode === 'hooke') {
+    const h = S.hooke, eff = getHookeEff();
+    stageTitle.textContent = '① 胡克定律与弹簧串并联（串联变软，并联变硬！）';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 弹簧组合与参数</h3>
+        <div class="btn-group">
+          <button class="btn-pill ${h.cfg==='single'?'active':''}" onclick="S.hooke.cfg='single';renderPanel();drawAll()">单根弹簧</button>
+          <button class="btn-pill ${h.cfg==='series'?'active':''}" onclick="S.hooke.cfg='series';renderPanel();drawAll()">两根串联（变软）</button>
+          <button class="btn-pill ${h.cfg==='parallel'?'active':''}" onclick="S.hooke.cfg='parallel';renderPanel();drawAll()">两根并联（变硬）</button>
+        </div>
+        <div class="ctrl-row" style="margin-top:10px">
+          <div class="ctrl-label"><span>悬挂重物质量 m</span><span class="ctrl-val">${h.m} kg（G=${h.m*g} N）</span></div>
+          <input type="range" min="0" max="6" step="0.5" value="${h.m}" oninput="S.hooke.m=+this.value;renderPanel();drawAll()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>弹簧 1 劲度系数 k₁</span><span class="ctrl-val">${h.k1} N/m</span></div>
+          <input type="range" min="100" max="400" step="50" value="${h.k1}" oninput="S.hooke.k1=+this.value;renderPanel();drawAll()">
+        </div>
+        ${h.cfg !== 'single' ? `
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>弹簧 2 劲度系数 k₂</span><span class="ctrl-val">${h.k2} N/m</span></div>
+          <input type="range" min="100" max="400" step="50" value="${h.k2}" oninput="S.hooke.k2=+this.value;renderPanel();drawAll()">
+        </div>` : ''}
+      </div>
+      <div class="card">
+        <h3>📊 实时读数</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">等效劲度系数 k_总</div><div class="m-val" style="color:var(--purple)">${eff.keff.toFixed(0)} N/m</div></div>
+          <div class="metric"><div class="m-label">总伸长量 x</div><div class="m-val" style="color:var(--green)">${eff.xCm.toFixed(1)} cm</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>🔑 核心公式：</strong><br>
+        • 胡克定律：<strong>F = k · x</strong>（x 是形变量，不是总长！）<br>
+        • 并联变硬：k并 = k₁ + k₂；串联变软：1/k串 = 1/k₁ + 1/k₂<br>
+        • <strong>弹簧剪成两半</strong>：相当于少了一半串联，<strong>每半根 k 翻倍（变硬一倍）！</strong>
+      </div>`;
+  } else if (mode === 'cut') {
+    const c = S.cut, info = getCutPhysics();
+    stageTitle.textContent = '② ✂️ 瞬时突变实验室：轻绳（突变）vs 轻弹簧（不突变）';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 经典剪断场景切换</h3>
+        <div class="btn-group">
+          <button class="btn-pill ${c.scene==='rope_spring'?'active':''}" onclick="S.cut.scene='rope_spring';S.cut.isCut=false;renderPlaybar();renderPanel();drawAll()">上绳下弹簧（剪上绳）</button>
+          <button class="btn-pill ${c.scene==='spring_rope'?'active':''}" onclick="S.cut.scene='spring_rope';S.cut.isCut=false;renderPlaybar();renderPanel();drawAll()">上弹簧下绳（剪下绳）</button>
+          <button class="btn-pill ${c.scene==='angle_rope'&&c.cutTarget==='rope'?'active':''}" onclick="S.cut.scene='angle_rope';S.cut.cutTarget='rope';S.cut.isCut=false;renderPlaybar();renderPanel();drawAll()">水平弹簧+斜绳（剪斜绳）</button>
+          <button class="btn-pill ${c.scene==='angle_rope'&&c.cutTarget==='spring'?'active':''}" onclick="S.cut.scene='angle_rope';S.cut.cutTarget='spring';S.cut.isCut=false;renderPlaybar();renderPanel();drawAll()">水平弹簧+斜绳（剪弹簧）</button>
+        </div>
+        <div class="ctrl-row" style="margin-top:10px">
+          <div class="ctrl-label"><span>球 A 质量 mA</span><span class="ctrl-val">${c.mA} kg</span></div>
+          <input type="range" min="1" max="4" step="1" value="${c.mA}" oninput="S.cut.mA=+this.value;S.cut.isCut=false;renderPlaybar();renderPanel();drawAll()">
+        </div>
+        ${c.scene !== 'angle_rope' ? `
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>球 B 质量 mB</span><span class="ctrl-val">${c.mB} kg</span></div>
+          <input type="range" min="1" max="4" step="1" value="${c.mB}" oninput="S.cut.mB=+this.value;S.cut.isCut=false;renderPlaybar();renderPanel();drawAll()">
+        </div>` : ''}
+      </div>
+      <div class="card">
+        <h3>📊 瞬时加速度结果</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">A 球瞬时加速度 aA</div><div class="m-val" style="color:var(--red);font-size:14px">${info.aAText}</div></div>
+          <div class="metric"><div class="m-label">B 球瞬时加速度 aB</div><div class="m-val" style="color:var(--green);font-size:14px">${info.aBText}</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>⚡ 瞬时分析 2 步口诀：</strong><br>
+        ① <strong>先算剪断前</strong>：${info.before}<br>
+        ② <strong>再看剪断瞬间</strong>：${info.after}
+      </div>`;
+  } else if (mode === 'drop') {
+    const d = S.drop;
+    const xEq = (d.m * g) / d.k;
+    const fSp = d.y > 0 ? d.k * d.y : 0;
+    stageTitle.textContent = '③ 落球压弹簧：为什么刚接触时还在加速？';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 参数调节</h3>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>小球质量 m</span><span class="ctrl-val">${d.m} kg（mg=${d.m*g}N）</span></div>
+          <input type="range" min="1" max="3" step="0.5" value="${d.m}" oninput="S.drop.m=+this.value;resetDrop()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>劲度系数 k</span><span class="ctrl-val">${d.k} N/m</span></div>
+          <input type="range" min="100" max="400" step="50" value="${d.k}" oninput="S.drop.k=+this.value;resetDrop()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>释放高度 H</span><span class="ctrl-val">${d.H.toFixed(2)} m</span></div>
+          <input type="range" min="0.1" max="0.6" step="0.1" value="${d.H}" oninput="S.drop.H=+this.value;resetDrop()">
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 实时状态监控</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">向下速度 v</div><div class="m-val" style="color:var(--green)">${d.v.toFixed(2)} m/s</div></div>
+          <div class="metric"><div class="m-label">向下加速度 a</div><div class="m-val" style="color:var(--red)">${d.a.toFixed(1)} m/s²</div></div>
+          <div class="metric"><div class="m-label">当前弹簧弹力 kx</div><div class="m-val" style="color:var(--blue)">${fSp.toFixed(1)} N</div></div>
+          <div class="metric"><div class="m-label">最大速度压缩量 x_平</div><div class="m-val" style="color:var(--amber)">${(xEq*100).toFixed(1)} cm</div></div>
+        </div>
+      </div>
+      <div class="warn-box">
+        🔥 <strong>破除世纪误区</strong>：刚碰到弹簧瞬间弹力=0，重力大于弹力，小球<strong>继续向下加速（加速度减小）</strong>！直到 <strong>kx = mg</strong> 时速度达到<strong>最大值</strong>，之后才开始减速！
+      </div>`;
+  } else {
+    const s = S.sep;
+    const last = s.hist[s.hist.length - 1];
+    const x0 = ((s.mA + s.mB) * g) / s.k;
+    const dxSep = x0 - s.sepX;
+    stageTitle.textContent = '④ 弹簧连接体临界分离：N = 0 且 aA = aB！';
+    panel.innerHTML = `
+      <div class="card">
+        <h3>🎛️ 恒力拉分离实验（mA=${s.mA}kg, mB=${s.mB}kg）</h3>
+        <div class="btn-group">
+          <button class="btn-pill" onclick="S.sep.mA=2;S.sep.mB=2;S.sep.k=200;S.sep.F=30;resetSep()">经典母题（F=30N）</button>
+          <button class="btn-pill" onclick="S.sep.mA=2;S.sep.mB=2;S.sep.k=200;S.sep.F=40;resetSep()">拉力更大（F=40N）</button>
+        </div>
+        <div class="ctrl-row" style="margin-top:9px">
+          <div class="ctrl-label"><span>向上恒力 F</span><span class="ctrl-val">${s.F} N</span></div>
+          <input type="range" min="22" max="50" step="2" value="${s.F}" oninput="S.sep.F=+this.value;resetSep()">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>弹簧劲度系数 k</span><span class="ctrl-val">${s.k} N/m</span></div>
+          <input type="range" min="100" max="400" step="50" value="${s.k}" oninput="S.sep.k=+this.value;resetSep()">
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 分离临界计算</h3>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-label">A、B 间弹力 N</div><div class="m-val" style="color:var(--red)">${last.N.toFixed(1)} N</div></div>
+          <div class="metric"><div class="m-label">分离瞬间加速度</div><div class="m-val" style="color:var(--green)">${s.sepA.toFixed(1)} m/s²</div></div>
+          <div class="metric"><div class="m-label">分离时仍压缩 x分</div><div class="m-val" style="color:var(--blue)">${(s.sepX*100).toFixed(1)} cm</div></div>
+          <div class="metric"><div class="m-label">分离前上升高度 Δx</div><div class="m-val" style="color:var(--amber)">${(dxSep*100).toFixed(1)} cm</div></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <strong>🔑 临界分离 2 步秒杀：</strong><br>
+        ① 隔离 A（N=0）：F − mA g = mA a ⇒ <strong>a = ${s.sepA.toFixed(1)} m/s²</strong><br>
+        ② 隔离 B（N=0）：kx分 − mB g = mB a ⇒ <strong>x分 = ${(s.sepX*100).toFixed(1)} cm</strong><br>
+        （绝不是在原长分离！只要有向上加速度，分离时弹簧仍处于压缩状态！）
+      </div>`;
+  }
+}
+
+document.querySelectorAll('#tabNav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (animId) cancelAnimationFrame(animId);
+    S.drop.running = false; S.sep.running = false;
+    document.querySelectorAll('#tabNav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    if (mode === 'cut') {
+      canvasGrid.classList.add('single');
+      rightCard.style.display = 'none';
+      S.cut.isCut = false;
+      setPill('点击下方红色“✂️ 点击剪断！”按钮观察瞬时突变', '');
+    } else {
+      canvasGrid.classList.remove('single');
+      rightCard.style.display = 'block';
+      if (mode === 'hooke') setPill('拖动滑块观察弹簧形变与 F-l 图像联动', '');
+      else if (mode === 'drop') resetDrop();
+      else if (mode === 'sep') resetSep();
+    }
+    renderPlaybar(); renderPanel(); resize();
+  });
+});
+
+renderPlaybar(); renderPanel(); resize();
+</script>
+</body>
+</html>
